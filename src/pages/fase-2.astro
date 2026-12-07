@@ -160,17 +160,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </div>
         </div>
       </article>
-
-      <!-- LAB 2: DISKON & PAJAK -->
-      <article class="card card-sky lab-card">
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
-          <div>
-            <span class="kicker">Lab 2 — Diskon (Rabat) &amp; Pajak (PPN)</span>
-            <h3 class="card-title">Duel Promo Toko Sepatu: Diskon Ganda vs Diskon + Pajak</h3>
-          </div>
-          <span class="badge badge-sky" id="lab2-winner-badge">Toko A Lebih Hemat!</span>
-        </div>
-
       <article class="card card-sky">
         <div class="quiz-item" id="quiz-q1">
           <span class="kicker">Cek Pemahaman Materi 1 (Wajib Benar untuk Tuntas)</span>
@@ -195,6 +184,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <p><strong>Diskon</strong> mengurangi harga awal, sedangkan <strong>Pajak (PPN)</strong> menambah harga setelah diskon. Jika ada <strong>diskon ganda</strong> (misal 30% + 10%), hitung diskon kedua dari sisa harga setelah diskon pertama (bukan dijumlah jadi 40%!).</p>
         <p><strong>Rumus:</strong> Harga setelah diskon = Harga &times; (100% &minus; %Diskon). Harga + pajak = Harga &times; (100% + %Pajak).</p>
       </div>
+      <!-- LAB 2: DISKON & PAJAK -->
+      <article class="card card-sky lab-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <span class="kicker">Lab 2 — Diskon (Rabat) &amp; Pajak (PPN)</span>
+            <h3 class="card-title">Duel Promo Toko Sepatu: Diskon Ganda vs Diskon + Pajak</h3>
+          </div>
+          <span class="badge badge-sky" id="lab2-winner-badge">Toko A Lebih Hemat!</span>
+        </div>
+
+        <p style="color:var(--on-surface-variant); margin-bottom:var(--space-md);">
           Banyak yang kira diskon <strong>30% + 10%</strong> itu sama dengan diskon <strong>40%</strong>! Yuk buktikan sendiri di kalkulator duel promo ini.
         </p>
 
@@ -263,25 +263,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </div>
         </div>
       </article>
-
-      <!-- LAB 3: BRUTO, NETO, TARA -->
-      <article class="card card-grape lab-card">
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
-          <div>
-            <span class="kicker">Lab 3 — Bruto, Neto, &amp; Tara</span>
-            <h3 class="card-title">Timbangan Kemasan: Berapa Isi Bersih yang Kamu Bayar?</h3>
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);">
-            <button type="button" class="btn btn-soft" onclick="presetLab3(1050, 50, 85000)">Bubuk Boba 1 kg</button>
-            <button type="button" class="btn btn-soft" onclick="presetLab3(250, 30, 15000)">Snack Kaleng 250g</button>
-            <button type="button" class="btn btn-soft" onclick="presetLab3(25000, 500, 340000)">Karung Beras 25 kg</button>
-          </div>
-        </div>
-
-        <div class="asymmetric-grid">
-          <div style="display: grid; gap: var(--space-md);">
-            <div class="field-group">
-
       <article class="card card-sky">
         <div class="quiz-item" id="quiz-q3">
           <span class="kicker">Cek Pemahaman Materi 2 (Wajib Benar untuk Tuntas)</span>
@@ -306,6 +287,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <p><strong>Bruto</strong> adalah berat kotor (isi + bungkus), <strong>Neto</strong> adalah berat bersih (isi saja), dan <strong>Tara</strong> adalah berat bungkus/kemasan.</p>
         <p><strong>Rumus:</strong> Bruto = Neto + Tara, sehingga <strong>Neto = Bruto &minus; Tara</strong>. Jika Tara dalam persen: Tara = %Tara &times; Bruto.</p>
       </div>
+      <!-- LAB 3: BRUTO, NETO, TARA -->
+      <article class="card card-grape lab-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <span class="kicker">Lab 3 — Bruto, Neto, &amp; Tara</span>
+            <h3 class="card-title">Timbangan Kemasan: Berapa Isi Bersih yang Kamu Bayar?</h3>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);">
+            <button type="button" class="btn btn-soft" onclick="presetLab3(1050, 50, 85000)">Bubuk Boba 1 kg</button>
+            <button type="button" class="btn btn-soft" onclick="presetLab3(250, 30, 15000)">Snack Kaleng 250g</button>
+            <button type="button" class="btn btn-soft" onclick="presetLab3(25000, 500, 340000)">Karung Beras 25 kg</button>
+          </div>
+        </div>
+
+        <div class="asymmetric-grid">
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="field-group">
+              <label for="l3-bruto-num">Bruto / Berat Kotor (Isi + Bungkus) dalam gram</label>
+              <div style="display:grid; grid-template-columns: minmax(0,1fr) 130px; gap:var(--space-sm); align-items:center;">
                 <input type="range" id="l3-bruto-slider" min="100" max="5000" step="50" value="1050" oninput="syncL3BrutoSlider(this.value)">
                 <input type="number" id="l3-bruto-num" min="10" max="50000" step="10" value="1050" oninput="syncL3BrutoNum(this.value)">
               </div>
@@ -370,22 +370,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </div>
         </div>
       </article>
-
-      <!-- LAB 4: BUNGA TUNGGAL -->
-      <article class="card lab-card">
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
-          <div>
-            <span class="kicker">Lab 4 — Bunga Tunggal</span>
-            <h3 class="card-title">Mesin Waktu Tabungan Koperasi Sekolah</h3>
-          </div>
-          <span class="badge" id="l4-badge">Nabung 8 Bulan</span>
-        </div>
-
-        <div class="asymmetric-grid">
-          <div style="display: grid; gap: var(--space-md);">
-            <div class="field-group">
-              <label for="l4-modal-num">Uang Tabungan Awal (Rp)</label>
-
       <article class="card card-sky">
         <div class="quiz-item" id="quiz-q2">
           <span class="kicker">Cek Pemahaman Materi 3 (Wajib Benar untuk Tuntas)</span>
@@ -410,6 +394,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <p><strong>Bunga Tunggal</strong> adalah tambahan uang yang dihitung tetap dari <strong>tabungan awal</strong> selama periode menabung.</p>
         <p><strong>Rumus:</strong> Bunga <em>n</em> bulan = Tabungan Awal &times; %Bunga/tahun &times; (<em>n</em> &divide; 12). Total Tabungan = Tabungan Awal + Bunga.</p>
       </div>
+      <!-- LAB 4: BUNGA TUNGGAL -->
+      <article class="card lab-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <span class="kicker">Lab 4 — Bunga Tunggal</span>
+            <h3 class="card-title">Mesin Waktu Tabungan Koperasi Sekolah</h3>
+          </div>
+          <span class="badge" id="l4-badge">Nabung 8 Bulan</span>
+        </div>
+
+        <div class="asymmetric-grid">
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="field-group">
+              <label for="l4-modal-num">Uang Tabungan Awal (Rp)</label>
+              <div style="display:grid; grid-template-columns: minmax(0,1fr) 140px; gap:var(--space-sm); align-items:center;">
+                <input type="range" id="l4-modal-slider" min="100000" max="5000000" step="100000" value="1000000" oninput="syncL4ModalSlider(this.value)">
                 <input type="number" id="l4-modal-num" min="50000" max="20000000" step="50000" value="1000000" oninput="syncL4ModalNum(this.value)">
               </div>
             </div>
@@ -464,16 +464,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </div>
         </div>
       </article>
-
-      <!-- CEK PEMAHAMAN KILAT -->
-      <article class="card card-sky">
-        <div style="display:grid; gap:var(--space-md);">
-          <div>
-            <span class="kicker">Cek Pemahaman Kilat</span>
-            <h3 class="card-title">Tes Santai: Udah Kebayang Belum Cara Hitungnya?</h3>
-            <p style="color:var(--on-surface-variant);">Klik jawaban yang menurutmu paling pas. Kalau salah, santai aja — bakal dikasih petunjuk langsung buat coba lagi!</p>
-          </div>
-
       <article class="card card-sky">
         <div class="quiz-item" id="quiz-q4">
           <span class="kicker">Cek Pemahaman Materi 4 (Wajib Benar untuk Tuntas)</span>
