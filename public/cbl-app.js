@@ -1,11 +1,11 @@
-// =========================================================
+    // =========================================================
     // STATE MANAGEMENT & INITIALIZATION
     // =========================================================
     var appState = {
-      selectedChallenge: 'boba',
+      selectedChallenge: 'lab1',
       ideas: [],
       exploredLabs: { lab1: false, lab2: false, lab3: false, lab4: false },
-      quizCorrect: { q1: false, q2: false, q3: false },
+      quizCorrect: { q1: false, q2: false, q3: false, q4: false },
       act: {
         name: ``,
         className: ``,
@@ -20,31 +20,44 @@
     var isBootstrapping = false;
 
     var CHALLENGE_META = {
-      boba: {
-        title: `Fokus Misi: Bisnis Boba "BobaCeria" Kelas 7A`,
-        prompt: `Sebelum ngitung pakai kalkulator, coba deh tulis ide apa aja yang kepikiran: mulai dari harga jual, paket promo, sampai cara ngehemat kemasan!`,
+      lab1: {
+        title: `Fokus Materi 1: Untung & Rugi (Bisnis Boba "BobaCeria")`,
+        prompt: `Sebelum membuka Lab 1 di Fase 2, tulis minimal 3 ide awalmu tentang harga jual, target untung, atau strategi jualan boba!`,
+        bridge: `Setelah mengumpulkan 3 ide, kamu akan langsung masuk ke <strong>Lab 1 (Untung & Rugi)</strong> untuk mempelajari cara hitungnya dan membuktikan idemu, lalu menuntaskan 3 materi lainnya!`,
         starters: [
           `Jual Rp8.000 per cup biar dapet untung pas Rp2.000 per gelas`,
-          `Kasih diskon Rp1.000 kalau teman bawa tumbler sendiri (hemat biaya gelas!)`,
-          `Cek neto bubuk boba dulu biar tau cukup untuk berapa gelas`
+          `Kasih diskon Rp1.000 kalau teman bawa tumbler sendiri biar hemat modal gelas`,
+          `Buat paket hemat 2 cup Rp15.000 supaya pembeli lebih tertarik`
         ]
       },
-      sepatu: {
-        title: `Fokus Misi: Duel Promo Sepatu Olahraga`,
+      lab2: {
+        title: `Fokus Materi 2: Diskon & Pajak (Duel Promo Sepatu)`,
         prompt: `Kira-kira trik apa aja yang bisa dipakai biar tahu toko mana yang paling murah tanpa ketipu tulisan diskon gede?`,
+        bridge: `Setelah mengumpulkan 3 ide, kamu akan langsung masuk ke <strong>Lab 2 (Diskon & Pajak PPN)</strong> untuk menguji trik hitunganmu, lalu menuntaskan 3 materi lainnya!`,
         starters: [
           `Hitung harga setelah diskon pertama dulu, baru potong diskon kedua`,
           `Jangan lupa tambahin PPN 11% ke harga akhir Toko B`,
           `Bandingkan persentase potongan aslinya (30% + 10% ternyata bukan 40%)`
         ]
       },
-      tabungan: {
-        title: `Fokus Misi: Uang Kas & Tabungan Berbunga`,
-        prompt: `Gimana ide terbaikmu buat mengelola uang kas Rp1.000.000 selama 8 bulan supaya aman sekaligus nambah?`,
+      lab3: {
+        title: `Fokus Materi 3: Bruto, Neto, Tara (Kemasan Camilan)`,
+        prompt: `Bagaimana caramu memastikan isi bersih barang yang dibeli benar-benar sepadan dengan harganya?`,
+        bridge: `Setelah mengumpulkan 3 ide, kamu akan langsung masuk ke <strong>Lab 3 (Bruto, Neto, Tara)</strong> untuk menimbang proporsi isi bersihnya, lalu menuntaskan 3 materi lainnya!`,
+        starters: [
+          `Kurangi berat kotor dengan berat bungkus untuk mencari isi bersih (neto)`,
+          `Bandingkan harga per 100 gram isi bersih antar merek kemasan`,
+          `Pilih kemasan besar jika persentase tara (bungkusnya) jauh lebih kecil`
+        ]
+      },
+      lab4: {
+        title: `Fokus Materi 4: Bunga Tunggal (Tabungan Koperasi)`,
+        prompt: `Bagaimana ide terbaikmu mengelola uang kas Rp1.000.000 selama 8 bulan supaya aman sekaligus bertambah?`,
+        bridge: `Setelah mengumpulkan 3 ide, kamu akan langsung masuk ke <strong>Lab 4 (Bunga Tunggal)</strong> untuk melihat grafik pertumbuhannya, lalu menuntaskan 3 materi lainnya!`,
         starters: [
           `Simpan Rp800.000 di koperasi berbunga dan sisanya Rp200.000 buat dana darurat`,
           `Hitung dulu bunga per bulan (6% dibagi 12 bulan = 0,5% sebulan)`,
-          `Bandingkan hasil bunga setelah dipotong biaya admin kalau ada`
+          `Bandingkan total tabungan koperasi dengan celengan biasa selama 8 bulan`
         ]
       }
     };
@@ -64,6 +77,11 @@
         correct: 'b',
         ok: `Keren! Setelah diskon 25%, harga jadi Rp150.000. Lalu kena pajak 10% dari Rp150.000 (yaitu Rp15.000), totalnya Rp165.000!`,
         hint: `Hati-hati, pajak PPN dihitung dari harga setelah didiskon (Rp150.000), bukan dikurang atau dihitung dari harga awal!`
+      },
+      4: {
+        correct: 'a',
+        ok: `Tepat! Bunga = Rp500.000 × 12% × (6/12) = Rp500.000 × 6% = Rp30.000.`,
+        hint: `Karena menabungnya 6 bulan (setengah tahun), bunganya setengah dari 12% setahun, yaitu 6% × Rp500.000.`
       }
     };
 
@@ -86,16 +104,13 @@
       if (isBootstrapping) return;
       try {
         localStorage.setItem('cbl_aritmatika_state', JSON.stringify(appState));
-      } catch (e) {
-        // Silent fallback if localStorage unavailable
-      }
+      } catch (e) {}
     }
 
     function updateProgressAndRubric() {
-      var fluencyDone = appState.ideas.length >= 3;
-      var labsCount = Object.values(appState.exploredLabs).filter(Boolean).length;
-      var quizCount = Object.values(appState.quizCorrect).filter(Boolean).length;
-      var flexDone = labsCount >= 2 && quizCount >= 2;
+      var st = getPhaseStatus();
+      var fluencyDone = st.fase1Done;
+      var flexDone = st.fase2Done;
       var origDone = (appState.act.originality || '').trim().length >= 15;
       var elabDone = (appState.act.elaboration || '').trim().length >= 20 && (appState.act.reflection || '').trim().length >= 10;
 
@@ -121,7 +136,8 @@
       setRubricBadge('rubric-flexibility', flexDone);
       setRubricBadge('rubric-originality', origDone);
       setRubricBadge('rubric-elaboration', elabDone);
-      syncPhaseGates(fluencyDone, fluencyDone && flexDone);
+      syncPhaseGates(fluencyDone, flexDone);
+      syncLabTabBadges();
     }
 
     function setRubricBadge(id, isDone) {
@@ -140,10 +156,10 @@
     // FASE 1: ENGAGE (CHALLENGE & IDEA BOARD)
     // =========================================================
     function selectChallenge(key) {
-      if (!CHALLENGE_META[key]) return;
+      if (!CHALLENGE_META[key]) key = 'lab1';
       appState.selectedChallenge = key;
 
-      var keys = ['boba', 'sepatu', 'tabungan'];
+      var keys = ['lab1', 'lab2', 'lab3', 'lab4'];
       keys.forEach(function(k) {
         var btn = document.getElementById(`ch-btn-${k}`);
         if (btn) {
@@ -154,8 +170,10 @@
 
       var t = document.getElementById('active-challenge-title');
       var p = document.getElementById('active-challenge-prompt');
+      var b = document.getElementById('fase1-bridge-text');
       if (t) t.textContent = CHALLENGE_META[key].title;
       if (p) p.textContent = CHALLENGE_META[key].prompt;
+      if (b && CHALLENGE_META[key].bridge) b.innerHTML = CHALLENGE_META[key].bridge;
 
       persistState();
     }
@@ -818,10 +836,10 @@
       if (lbl) lbl.textContent = `Ulangi dari Awal`;
 
       appState = {
-        selectedChallenge: 'boba',
+        selectedChallenge: 'lab1',
         ideas: [],
         exploredLabs: { lab1: false, lab2: false, lab3: false, lab4: false },
-        quizCorrect: { q1: false, q2: false, q3: false },
+        quizCorrect: { q1: false, q2: false, q3: false, q4: false },
         act: { name: ``, className: ``, mission: `bazar`, originality: ``, elaboration: ``, reflection: `` }
       };
 
@@ -834,7 +852,7 @@
       if (m) m.value = 'bazar';
       changeActMission('bazar');
 
-      [1, 2, 3].forEach(function(q) {
+      [1, 2, 3, 4].forEach(function(q) {
         var fb = document.getElementById(`quiz-fb-${q}`);
         var wrap = document.getElementById(`quiz-q${q}`);
         if (fb) fb.textContent = '';
@@ -845,7 +863,7 @@
         }
       });
 
-      selectChallenge('boba');
+      selectChallenge('lab1');
       renderIdeas();
       persistState();
 
@@ -879,7 +897,7 @@
       selectChallenge(appState.selectedChallenge);
       renderIdeas();
 
-      [1, 2, 3].forEach(function(q) {
+      [1, 2, 3, 4].forEach(function(q) {
         if (appState.quizCorrect[`q${q}`]) {
           var fb = document.getElementById(`quiz-fb-${q}`);
           var wrap = document.getElementById(`quiz-q${q}`);
@@ -923,21 +941,16 @@
 
       isBootstrapping = true;
 
-      // 1. Load saved state from localStorage FIRST before any lab init
       try {
         var rawSaved = localStorage.getItem('cbl_aritmatika_state');
         if (rawSaved) {
           var saved = JSON.parse(rawSaved);
           if (saved) restoreFromState(saved);
         }
-      } catch (err) {
-        // Ignore load errors
-      }
+      } catch (err) {}
 
-      // 2. Check page gate immediately
       enforcePageGate();
 
-      // 3. Initialize all interactive labs cleanly
       updateLab1();
       updateLab2();
       updateLab3();
@@ -948,20 +961,32 @@
       renderFase1Carryover();
       updateProgressAndRubric();
 
+      // Auto-select the lab tab matching Fase 1 choice when entering Fase 2
+      if (document.getElementById('lab-panel-lab1')) {
+        var startLab = CHALLENGE_META[appState.selectedChallenge] ? appState.selectedChallenge : 'lab1';
+        switchLabTab(startLab);
+      }
+
       isBootstrapping = false;
     });
 
 
     // =========================================================
-    // PHASE GATING, NAV LOCK & FASE 1 CARRYOVER
+    // 4-TAB LAB FLOW, GATING & FASE 1 CARRYOVER
     // =========================================================
+    function isLabCompleted(labKey) {
+      var qMap = { lab1: 'q1', lab2: 'q3', lab3: 'q2', lab4: 'q4' };
+      var explored = Boolean(appState.exploredLabs && appState.exploredLabs[labKey]);
+      var quizOk = Boolean(appState.quizCorrect && appState.quizCorrect[qMap[labKey]]);
+      return explored && quizOk;
+    }
+
     function getPhaseStatus() {
       var ideasCount = Array.isArray(appState.ideas) ? appState.ideas.length : 0;
-      var labsCount = Object.values(appState.exploredLabs || {}).filter(Boolean).length;
-      var quizCount = Object.values(appState.quizCorrect || {}).filter(Boolean).length;
       var fase1Done = ideasCount >= 3;
-      var fase2Done = fase1Done && labsCount >= 2 && quizCount >= 2;
-      return { fase1Done: fase1Done, fase2Done: fase2Done };
+      var doneLabs = ['lab1', 'lab2', 'lab3', 'lab4'].filter(isLabCompleted).length;
+      var fase2Done = fase1Done && doneLabs === 4;
+      return { fase1Done: fase1Done, fase2Done: fase2Done, doneLabs: doneLabs };
     }
 
     function enforcePageGate() {
@@ -972,6 +997,50 @@
       } else if (path.indexOf('fase-3') !== -1 && !st.fase2Done) {
         window.location.replace(st.fase1Done ? '/fase-2' : '/fase-1');
       }
+    }
+
+    function switchLabTab(labKey) {
+      var keys = ['lab1', 'lab2', 'lab3', 'lab4'];
+      if (keys.indexOf(labKey) === -1) labKey = 'lab1';
+
+      keys.forEach(function(k) {
+        var btn = document.getElementById('tab-btn-' + k);
+        var panel = document.getElementById('lab-panel-' + k);
+        if (btn) btn.classList.toggle('is-active', k === labKey);
+        if (panel) panel.classList.toggle('is-active', k === labKey);
+      });
+
+      if (labKey === 'lab4') {
+        updateLab4();
+        if (l4ChartInstance && typeof l4ChartInstance.resize === 'function') {
+          l4ChartInstance.resize();
+        }
+      }
+    }
+
+    function goToNextUnfinishedLab(currentKey) {
+      var keys = ['lab1', 'lab2', 'lab3', 'lab4'];
+      var next = keys.find(function(k) { return k !== currentKey && !isLabCompleted(k); });
+      if (next) {
+        switchLabTab(next);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        var btn3 = document.getElementById('fase2-next-btn');
+        if (btn3) btn3.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function syncLabTabBadges() {
+      ['lab1', 'lab2', 'lab3', 'lab4'].forEach(function(k) {
+        var btn = document.getElementById('tab-btn-' + k);
+        var badge = document.getElementById('tab-status-' + k);
+        var done = isLabCompleted(k);
+        if (btn) btn.classList.toggle('is-done', done);
+        if (badge) {
+          badge.className = done ? 'badge badge-positive' : 'badge badge-warning';
+          badge.textContent = done ? 'Selesai ✓' : 'Belum';
+        }
+      });
     }
 
     function setElementLock(el, locked) {
@@ -991,7 +1060,6 @@
       setElementLock(document.getElementById('nav-fase-2'), !fase1Done);
       setElementLock(document.getElementById('nav-fase-3'), !fase2Done);
 
-      // Home page controls
       var heroBtn2 = document.getElementById('hero-btn-fase2');
       var card2 = document.getElementById('home-card-fase2');
       var status2 = document.getElementById('home-status-fase2');
@@ -1009,27 +1077,27 @@
         if (status2) { status2.style.color = 'var(--tertiary)'; status2.innerHTML = 'Buka Fase 2 &rarr;'; }
         if (icon2) { icon2.setAttribute('data-lucide', 'compass'); icon2.style.color = 'var(--tertiary)'; }
       }
+      var st = getPhaseStatus();
       if (fase2Done) {
         if (status3) { status3.style.color = 'var(--secondary)'; status3.innerHTML = 'Buka Fase 3 &rarr;'; }
         if (icon3) { icon3.setAttribute('data-lucide', 'pen-tool'); icon3.style.color = 'var(--secondary)'; }
       } else if (fase1Done && status3) {
-        status3.textContent = 'Terkunci — Selesaikan Fase 2 (min. 2 lab & 2 kuis) dulu';
+        status3.textContent = `Terkunci — Baru ${st.doneLabs}/4 materi Fase 2 selesai`;
       }
 
-      // Fase 1 & 2 bottom next buttons
       var f1Next = document.getElementById('fase1-next-btn');
       if (f1Next) {
         setElementLock(f1Next, !fase1Done);
         f1Next.innerHTML = fase1Done
-          ? 'Lanjut ke Fase 2: Investigate &rarr;'
-          : 'Tulis min. 3 ide untuk lanjut ke Fase 2';
+          ? 'Buktikan Idemu di Fase 2 &rarr;'
+          : 'Tulis min. 3 ide untuk uji di Fase 2';
       }
       var f2Next = document.getElementById('fase2-next-btn');
       if (f2Next) {
         setElementLock(f2Next, !fase2Done);
         f2Next.innerHTML = fase2Done
-          ? 'Lanjut ke Fase 3: Act &rarr;'
-          : 'Coba min. 2 lab &amp; jawab benar 2 kuis untuk ke Fase 3';
+          ? 'Semua 4 Materi Tuntas! Lanjut ke Fase 3 &rarr;'
+          : `Baru ${st.doneLabs}/4 materi tuntas (coba lab + jawab benar kuisnya)`;
       }
 
       if (typeof lucide !== 'undefined' && lucide.createIcons) {
@@ -1044,21 +1112,13 @@
       if (!listEl || !lblEl) return;
 
       var chMap = {
-        boba: {
-          label: 'Misi: Bisnis Boba "BobaCeria"',
-          hint: 'Fokus ujimu di Lab 1 (Untung-Rugi) & Lab 3 (Bruto-Neto-Tara), lalu rancang promo bazar di Fase 3.'
-        },
-        sepatu: {
-          label: 'Misi: Duel Promo Sepatu Olahraga',
-          hint: 'Fokus ujimu di Lab 2 (Diskon & Pajak PPN) untuk membandingkan promo paling hemat.'
-        },
-        tabungan: {
-          label: 'Misi: Uang Kas & Tabungan Berbunga',
-          hint: 'Fokus ujimu di Lab 4 (Bunga Tunggal) untuk melihat pertumbuhan tabungan tiap bulan.'
-        }
+        lab1: { label: 'Pilihan Awal: Untung & Rugi (Boba)', hint: 'Uji ide jualan bobamu di Tab Materi 1 (Untung & Rugi), lalu selesaikan 3 materi lainnya.' },
+        lab2: { label: 'Pilihan Awal: Diskon & Pajak (Sepatu)', hint: 'Uji ide promo sepatumu di Tab Materi 2 (Diskon & Pajak), lalu selesaikan 3 materi lainnya.' },
+        lab3: { label: 'Pilihan Awal: Bruto, Neto, Tara', hint: 'Uji ide kemasanmu di Tab Materi 3 (Bruto, Neto, Tara), lalu selesaikan 3 materi lainnya.' },
+        lab4: { label: 'Pilihan Awal: Bunga Tunggal (Tabungan)', hint: 'Uji ide tabunganmu di Tab Materi 4 (Bunga Tunggal), lalu selesaikan 3 materi lainnya.' }
       };
 
-      var meta = chMap[appState.selectedChallenge] || chMap.boba;
+      var meta = chMap[appState.selectedChallenge] || chMap.lab1;
       lblEl.textContent = meta.label;
       if (hintEl) hintEl.textContent = meta.hint;
 

@@ -653,7 +653,7 @@ const { title = "Misi Aritmatika Sosial Kelas 7 — Belajar Seru Model CBL", act
       color: var(--on-primary);
     }
     .is-locked {
-      opacity: 0.55;
+      opacity: 0.52;
       filter: grayscale(0.35);
       cursor: not-allowed !important;
       transform: none !important;
@@ -673,6 +673,52 @@ const { title = "Misi Aritmatika Sosial Kelas 7 — Belajar Seru Model CBL", act
       padding: var(--space-md) var(--space-lg);
       display: grid;
       gap: var(--space-sm);
+    }
+    .concept-box {
+      background: var(--tertiary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-lg);
+    }
+    .lab-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .lab-tab-btn {
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce), border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .lab-tab-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+    .lab-tab-btn.is-active {
+      border-color: var(--primary);
+      background: var(--surface-container);
+      box-shadow: var(--shadow-pink);
+    }
+    .lab-tab-btn.is-done {
+      border-color: var(--positive);
+    }
+    .lab-panel {
+      display: none;
+    }
+    .lab-panel.is-active {
+      display: grid;
+      gap: var(--space-lg);
     }
   </style>
 </head>

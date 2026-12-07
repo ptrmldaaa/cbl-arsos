@@ -1,28 +1,71 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="Fase 2: Investigate — Lab Simulasi Aritmatika Sosial" activePage="fase-2">
-  <aside class="carryover-box" id="carryover-fase1-box">
-    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
-      <span class="kicker" style="color:var(--secondary);">Bekal Ide Awalmu dari Fase 1</span>
-      <span class="badge" id="carryover-challenge-label">Misi: Bisnis Boba</span>
+<BaseLayout title="Fase 2: Investigate — 4 Lab Materi Aritmatika Sosial" activePage="fase-2">
+  <section id="fase-investigate" class="phase-section reveal">
+    <div class="phase-header">
+      <span class="kicker">
+        <i data-lucide="compass" aria-hidden="true" style="width:16px;height:16px;color:var(--secondary);"></i>
+        Fase 2 CBL: Investigate (Pelajari Materi &amp; Uji Idemu)
+      </span>
+      <h2 class="section-title">Tuntaskan 4 Pos Materi <em>Aritmatika Sosial</em></h2>
+      <p>
+        Lab dari materi pilihanmu di Fase 1 otomatis terbuka duluan. Pelajari konsep kilatnya, geser <em>slider</em> untuk menguji angka, lalu jawab benar kuis di setiap pos hingga ke-4 materi berstatus <strong>Selesai</strong>!
+      </p>
     </div>
-    <p style="font-size:0.92rem; color:var(--on-surface);" id="carryover-lab-hint"></p>
-    <div class="chip-list" id="carryover-ideas-list"></div>
-  </aside>
 
-    <section id="fase-investigate" class="phase-section reveal">
-      <div class="phase-header">
-        <span class="kicker">
-          <i data-lucide="compass" aria-hidden="true" style="width:16px;height:16px;color:var(--secondary);"></i>
-          Fase 2 CBL: Investigate (Eksplorasi &amp; Uji Coba)
-        </span>
-        <h2 class="section-title">Lab Simulasi: Coba Berbagai Cara <em>Berhitung</em></h2>
-        <p>
-          Nggak harus selalu pakai satu rumus kaku! Di 4 lab interaktif ini, kamu bisa menggeser angka sesukamu dan melihat <strong>2 cara berbeda</strong> buat dapet jawaban yang sama. <em>(Melatih Keluwesan / Flexibility)</em>
-        </p>
+    <!-- Bekal Ide dari Fase 1 -->
+    <aside class="carryover-box" id="carryover-fase1-box">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+        <span class="kicker" style="color:var(--secondary);">Bekal Ide Awalmu dari Fase 1</span>
+        <span class="badge" id="carryover-challenge-label">Materi Pilihan: Untung &amp; Rugi</span>
       </div>
+      <p style="font-size:0.92rem; color:var(--on-surface);" id="carryover-lab-hint"></p>
+      <div class="chip-list" id="carryover-ideas-list"></div>
+    </aside>
 
+    <!-- 4 Tab Navigasi Materi -->
+    <div class="lab-tabs" role="tablist" aria-label="Pilih Materi Lab">
+      <button type="button" class="lab-tab-btn is-active" id="tab-btn-lab1" onclick="switchLabTab('lab1')">
+        <div>
+          <span class="kicker">Materi 1</span>
+          <div style="font-weight:700;">Untung &amp; Rugi</div>
+        </div>
+        <span class="badge badge-warning" id="tab-status-lab1">Belum</span>
+      </button>
+
+      <button type="button" class="lab-tab-btn" id="tab-btn-lab2" onclick="switchLabTab('lab2')">
+        <div>
+          <span class="kicker">Materi 2</span>
+          <div style="font-weight:700;">Diskon &amp; Pajak</div>
+        </div>
+        <span class="badge badge-warning" id="tab-status-lab2">Belum</span>
+      </button>
+
+      <button type="button" class="lab-tab-btn" id="tab-btn-lab3" onclick="switchLabTab('lab3')">
+        <div>
+          <span class="kicker">Materi 3</span>
+          <div style="font-weight:700;">Bruto, Neto, Tara</div>
+        </div>
+        <span class="badge badge-warning" id="tab-status-lab3">Belum</span>
+      </button>
+
+      <button type="button" class="lab-tab-btn" id="tab-btn-lab4" onclick="switchLabTab('lab4')">
+        <div>
+          <span class="kicker">Materi 4</span>
+          <div style="font-weight:700;">Bunga Tunggal</div>
+        </div>
+        <span class="badge badge-warning" id="tab-status-lab4">Belum</span>
+      </button>
+    </div>
+
+    <!-- PANEL LAB 1: UNTUNG & RUGI -->
+    <div class="lab-panel is-active" id="lab-panel-lab1">
+      <div class="concept-box">
+        <span class="kicker" style="color:var(--on-surface);">Konsep Kilat &amp; Cara Hitung — Untung &amp; Rugi</span>
+        <p><strong>Untung</strong> terjadi jika Harga Jual &gt; Modal, sedangkan <strong>Rugi</strong> jika Harga Jual &lt; Modal. Persentase selalu dihitung terhadap <strong>Modal (Harga Beli)</strong>:</p>
+        <p><strong>Rumus:</strong> % Untung/Rugi = (Selisih Harga &divide; Modal) &times; 100%. <em>Contoh:</em> Modal Rp6.000, jual Rp7.500 &rarr; Untung Rp1.500 &rarr; (1.500 &divide; 6.000) &times; 100% = <strong>25%</strong>.</p>
+      </div>
       <!-- LAB 1: UNTUNG & RUGI -->
       <article class="card lab-card">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
@@ -128,7 +171,30 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <span class="badge badge-sky" id="lab2-winner-badge">Toko A Lebih Hemat!</span>
         </div>
 
-        <p style="color:var(--on-surface-variant); margin-bottom:var(--space-md);">
+      <article class="card card-sky">
+        <div class="quiz-item" id="quiz-q1">
+          <span class="kicker">Cek Pemahaman Materi 1 (Wajib Benar untuk Tuntas)</span>
+          <p><strong>Soal 1:</strong> Kamu beli 1 pack pensil isi 10 batang seharga Rp25.000, lalu dijual satuan Rp3.000/batang. Untung atau rugi?</p>
+          <div class="quiz-options">
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(1, 'a', this)">A. Untung Rp5.000 (20%)</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(1, 'b', this)">B. Rugi Rp5.000 (20%)</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(1, 'c', this)">C. Untung Rp3.000 (12%)</button>
+          </div>
+          <div id="quiz-fb-1" style="font-size:0.92rem;"></div>
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="button" class="btn btn-soft" onclick="goToNextUnfinishedLab('lab1')">Lanjut ke Materi Berikutnya &rarr;</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- PANEL LAB 2: DISKON & PAJAK -->
+    <div class="lab-panel" id="lab-panel-lab2">
+      <div class="concept-box">
+        <span class="kicker" style="color:var(--on-surface);">Konsep Kilat &amp; Cara Hitung — Diskon &amp; Pajak (PPN)</span>
+        <p><strong>Diskon</strong> mengurangi harga awal, sedangkan <strong>Pajak (PPN)</strong> menambah harga setelah diskon. Jika ada <strong>diskon ganda</strong> (misal 30% + 10%), hitung diskon kedua dari sisa harga setelah diskon pertama (bukan dijumlah jadi 40%!).</p>
+        <p><strong>Rumus:</strong> Harga setelah diskon = Harga &times; (100% &minus; %Diskon). Harga + pajak = Harga &times; (100% + %Pajak).</p>
+      </div>
           Banyak yang kira diskon <strong>30% + 10%</strong> itu sama dengan diskon <strong>40%</strong>! Yuk buktikan sendiri di kalkulator duel promo ini.
         </p>
 
@@ -215,8 +281,31 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="asymmetric-grid">
           <div style="display: grid; gap: var(--space-md);">
             <div class="field-group">
-              <label for="l3-bruto-num">Bruto / Berat Kotor (Isi + Bungkus) dalam gram</label>
-              <div style="display:grid; grid-template-columns: minmax(0,1fr) 130px; gap:var(--space-sm); align-items:center;">
+
+      <article class="card card-sky">
+        <div class="quiz-item" id="quiz-q3">
+          <span class="kicker">Cek Pemahaman Materi 2 (Wajib Benar untuk Tuntas)</span>
+          <p><strong>Soal 2:</strong> Jaket seharga Rp200.000 mendapat diskon 25%. Setelah diskon, ada pajak PPN 10% di kasir. Berapa total yang harus dibayar?</p>
+          <div class="quiz-options">
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(3, 'a', this)">A. Rp170.000</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(3, 'b', this)">B. Rp165.000</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(3, 'c', this)">C. Rp150.000</button>
+          </div>
+          <div id="quiz-fb-3" style="font-size:0.92rem;"></div>
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="button" class="btn btn-soft" onclick="goToNextUnfinishedLab('lab2')">Lanjut ke Materi Berikutnya &rarr;</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- PANEL LAB 3: BRUTO, NETO, TARA -->
+    <div class="lab-panel" id="lab-panel-lab3">
+      <div class="concept-box">
+        <span class="kicker" style="color:var(--on-surface);">Konsep Kilat &amp; Cara Hitung — Bruto, Neto, &amp; Tara</span>
+        <p><strong>Bruto</strong> adalah berat kotor (isi + bungkus), <strong>Neto</strong> adalah berat bersih (isi saja), dan <strong>Tara</strong> adalah berat bungkus/kemasan.</p>
+        <p><strong>Rumus:</strong> Bruto = Neto + Tara, sehingga <strong>Neto = Bruto &minus; Tara</strong>. Jika Tara dalam persen: Tara = %Tara &times; Bruto.</p>
+      </div>
                 <input type="range" id="l3-bruto-slider" min="100" max="5000" step="50" value="1050" oninput="syncL3BrutoSlider(this.value)">
                 <input type="number" id="l3-bruto-num" min="10" max="50000" step="10" value="1050" oninput="syncL3BrutoNum(this.value)">
               </div>
@@ -296,8 +385,31 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <div style="display: grid; gap: var(--space-md);">
             <div class="field-group">
               <label for="l4-modal-num">Uang Tabungan Awal (Rp)</label>
-              <div style="display:grid; grid-template-columns: minmax(0,1fr) 140px; gap:var(--space-sm); align-items:center;">
-                <input type="range" id="l4-modal-slider" min="100000" max="5000000" step="100000" value="1000000" oninput="syncL4ModalSlider(this.value)">
+
+      <article class="card card-sky">
+        <div class="quiz-item" id="quiz-q2">
+          <span class="kicker">Cek Pemahaman Materi 3 (Wajib Benar untuk Tuntas)</span>
+          <p><strong>Soal 3:</strong> Sekotak keripik tertulis Bruto 500 gram dan Tara 10%. Berapa gram keripik bersih (Neto) di dalamnya?</p>
+          <div class="quiz-options">
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(2, 'a', this)">A. 490 gram</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(2, 'b', this)">B. 450 gram</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(2, 'c', this)">C. 550 gram</button>
+          </div>
+          <div id="quiz-fb-2" style="font-size:0.92rem;"></div>
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="button" class="btn btn-soft" onclick="goToNextUnfinishedLab('lab3')">Lanjut ke Materi Berikutnya &rarr;</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- PANEL LAB 4: BUNGA TUNGGAL -->
+    <div class="lab-panel" id="lab-panel-lab4">
+      <div class="concept-box">
+        <span class="kicker" style="color:var(--on-surface);">Konsep Kilat &amp; Cara Hitung — Bunga Tunggal</span>
+        <p><strong>Bunga Tunggal</strong> adalah tambahan uang yang dihitung tetap dari <strong>tabungan awal</strong> selama periode menabung.</p>
+        <p><strong>Rumus:</strong> Bunga <em>n</em> bulan = Tabungan Awal &times; %Bunga/tahun &times; (<em>n</em> &divide; 12). Total Tabungan = Tabungan Awal + Bunga.</p>
+      </div>
                 <input type="number" id="l4-modal-num" min="50000" max="20000000" step="50000" value="1000000" oninput="syncL4ModalNum(this.value)">
               </div>
             </div>
@@ -362,43 +474,26 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <p style="color:var(--on-surface-variant);">Klik jawaban yang menurutmu paling pas. Kalau salah, santai aja — bakal dikasih petunjuk langsung buat coba lagi!</p>
           </div>
 
-          <div class="quiz-item" id="quiz-q1">
-            <p><strong>1.</strong> Kamu beli 1 pack pensil isi 10 batang seharga Rp25.000, lalu dijual satuan Rp3.000/batang. Untung atau rugi?</p>
-            <div class="quiz-options">
-              <button type="button" class="btn quiz-opt" onclick="answerQuiz(1, 'a', this)">A. Untung Rp5.000 (20%)</button>
-              <button type="button" class="btn quiz-opt" onclick="answerQuiz(1, 'b', this)">B. Rugi Rp5.000 (20%)</button>
-              <button type="button" class="btn quiz-opt" onclick="answerQuiz(1, 'c', this)">C. Untung Rp3.000 (12%)</button>
-            </div>
-            <div id="quiz-fb-1" style="font-size:0.92rem;"></div>
+      <article class="card card-sky">
+        <div class="quiz-item" id="quiz-q4">
+          <span class="kicker">Cek Pemahaman Materi 4 (Wajib Benar untuk Tuntas)</span>
+          <p><strong>Soal 4:</strong> Uang kas sebesar Rp500.000 disimpan di koperasi selama 6 bulan dengan bunga tunggal 12% per tahun. Berapa tambahan bunganya?</p>
+          <div class="quiz-options">
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(4, 'a', this)">A. Rp30.000</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(4, 'b', this)">B. Rp60.000</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(4, 'c', this)">C. Rp15.000</button>
           </div>
-
-          <div class="quiz-item" id="quiz-q2">
-            <p><strong>2.</strong> Sekotak keripik tertulis Bruto 500 gram dan Tara 10%. Berapa gram keripik bersih (Neto) di dalamnya?</p>
-            <div class="quiz-options">
-              <button type="button" class="btn quiz-opt" onclick="answerQuiz(2, 'a', this)">A. 490 gram</button>
-              <button type="button" class="btn quiz-opt" onclick="answerQuiz(2, 'b', this)">B. 450 gram</button>
-              <button type="button" class="btn quiz-opt" onclick="answerQuiz(2, 'c', this)">C. 550 gram</button>
-            </div>
-            <div id="quiz-fb-2" style="font-size:0.92rem;"></div>
-          </div>
-
-          <div class="quiz-item" id="quiz-q3">
-            <p><strong>3.</strong> Jaket seharga Rp200.000 mendapat diskon 25%. Setelah diskon, ada pajak PPN 10% di kasir. Berapa total yang harus dibayar?</p>
-            <div class="quiz-options">
-              <button type="button" class="btn quiz-opt" onclick="answerQuiz(3, 'a', this)">A. Rp170.000</button>
-              <button type="button" class="btn quiz-opt" onclick="answerQuiz(3, 'b', this)">B. Rp165.000</button>
-              <button type="button" class="btn quiz-opt" onclick="answerQuiz(3, 'c', this)">C. Rp150.000</button>
-            </div>
-            <div id="quiz-fb-3" style="font-size:0.92rem;"></div>
+          <div id="quiz-fb-4" style="font-size:0.92rem;"></div>
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="button" class="btn btn-soft" onclick="goToNextUnfinishedLab('lab4')">Cek Materi Lain yang Belum &rarr;</button>
           </div>
         </div>
       </article>
-    </section>
-
-    <!-- ========================================================= -->
+    </div>
+  </section>
 
   <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-md); flex-wrap:wrap;">
     <a href="/fase-1" class="btn btn-soft">&larr; Kembali ke Fase 1</a>
-    <a href="/fase-3" id="fase2-next-btn" class="btn btn-primary is-locked" aria-disabled="true" tabindex="-1">Coba min. 2 lab &amp; jawab benar 2 kuis untuk ke Fase 3</a>
+    <a href="/fase-3" id="fase2-next-btn" class="btn btn-primary is-locked" aria-disabled="true" tabindex="-1">Tuntaskan 4 materi (lab + kuis) untuk ke Fase 3</a>
   </div>
 </BaseLayout>
