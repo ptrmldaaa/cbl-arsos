@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Fase 3: Act — LKPD Proyek Kreatif" activePage="fase-3">
+    <section id="fase-act" class="phase-section reveal">
+      <div class="phase-header">
+        <span class="kicker">
+          <i data-lucide="pen-tool" aria-hidden="true" style="width:16px;height:16px;color:var(--primary);"></i>
+          Fase 3 CBL: Act (Rancang Solusi Kreatifmu!)
+        </span>
+        <h2 class="section-title">Lembar Kerja Proyek: Bikin Rencana <em>Orisinalmu</em></h2>
+        <p>
+          Ini soal terbuka (<em>open-ended</em>) — artinya jawabanmu bisa beda dari temanmu dan semuanya bisa benar asalkan logis dan rapi! Pilih salah satu misi proyek di bawah, lalu rancang solusinya langkah demi langkah. <em>(Melatih Keaslian / Originality &amp; Keterincian / Elaboration)</em>
+        </p>
+      </div>
+
+      <div class="asymmetric-grid">
+        <!-- Form LKPD Digital -->
+        <div class="card" style="display: grid; gap: var(--space-md);">
+          <div class="field-row">
+            <div class="field-group">
+              <label for="act-name">Nama Lengkapmu / Nama Tim</label>
+              <input type="text" id="act-name" placeholder="Misal: Raka &amp; Dinda" oninput="saveActFields()">
+            </div>
+            <div class="field-group">
+              <label for="act-class">Kelas</label>
+              <input type="text" id="act-class" placeholder="Misal: VII-A" oninput="saveActFields()">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="act-mission">Pilih Misi Proyek Terbuka yang Mau Kamu Pecahkan</label>
+            <select id="act-mission" onchange="changeActMission(this.value)">
+              <option value="bazar">Misi A: Paket Promo Bazar Sekolah (Modal Rp300.000, Target Untung min. 20%)</option>
+              <option value="belanja">Misi B: Rencana Belanja + Tabungan Impian (Budget Rp500.000, Sisihkan ke Koperasi 6 bulan)</option>
+            </select>
+          </div>
+
+          <div class="tip-drawer" style="background:var(--surface-container); border-radius:var(--rounded); padding:var(--space-md);" id="act-mission-brief">
+            <strong>Aturan Misi A:</strong> Kamu punya modal <strong>Rp300.000</strong> untuk jualan makanan/minuman di bazar kelas 7. Rancang minimal <strong>2 strategi harga atau paket promo unik</strong> (boleh pakai diskon, paket hemat, atau hitung kemasan neto) supaya modal balik, untung minimal <strong>20% (Rp60.000)</strong>, tapi harga per porsinya tetap terjangkau (maksimal Rp15.000)!
+          </div>
+
+          <!-- Alat Bantu Cek Angka Proyek (opsional untuk verifikasi siswa) -->
+          <details class="tip-drawer">
+            <summary>
+              <i data-lucide="calculator" aria-hidden="true" style="width:18px;height:18px;"></i>
+              Buka Kalkulator Penguji Rencana (Biar Hitunganmu Makin Yakin)
+            </summary>
+            <div style="display:grid; gap:var(--space-sm); margin-top:var(--space-sm);">
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="act-calc-modal">Modal Proyekmu (Rp)</label>
+                  <input type="number" id="act-calc-modal" value="300000" step="10000" oninput="updateActHelper()">
+                </div>
+                <div class="field-group">
+                  <label for="act-calc-omzet">Perkiraan Total Pemasukan (Rp)</label>
+                  <input type="number" id="act-calc-omzet" value="375000" step="5000" oninput="updateActHelper()">
+                </div>
+              </div>
+              <div class="kpi-pill" style="background:var(--surface-container-low);">
+                <span class="kicker">Hasil Cek Otomatis</span>
+                <span id="act-calc-result" style="font-weight:700; color:var(--positive);">Untung Rp75.000 (25,0%) — Sudah memenuhi target minimal 20%!</span>
+              </div>
+            </div>
+          </details>
+
+          <div class="field-group">
+            <label for="act-originality">1. Ide Unik &amp; Strategi Kreatifmu (Originality)</label>
+            <textarea id="act-originality" placeholder="Ceritakan konsep jualan atau strategi belanjamu yang beda dari biasanya. Misalnya: Aku bikin paket 'Boba Duo' diskon 15% kalau bawa tumbler sendiri biar hemat biaya gelas..." oninput="saveActFields()"></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="act-elaboration">2. Rincian Langkah Perhitunganmu (Elaboration)</label>
+            <textarea id="act-elaboration" placeholder="Tuliskan langkah hitungannya secara urut dan rapi. Mulai dari modal, jumlah porsi/barang, hitungan diskon/pajak/tara/bunga, sampai hasil akhirnya!" oninput="saveActFields()"></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="act-reflection">3. Kesimpulan &amp; Refleksimu Hari Ini</label>
+            <textarea id="act-reflection" placeholder="Kenapa rencanamu ini paling oke? Dan apa satu hal seru yang baru kamu sadari tentang aritmatika sosial?" oninput="saveActFields()"></textarea>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+            <button type="button" class="btn btn-primary" onclick="saveAllManual()">
+              <i data-lucide="save" aria-hidden="true" style="width:18px;height:18px;"></i>
+              Simpan Hasil Kerjaku
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="downloadWorksheet()">
+              <i data-lucide="download" aria-hidden="true" style="width:18px;height:18px;"></i>
+              Unduh LKPD (.txt)
+            </button>
+            <button type="button" class="btn btn-danger-soft" id="btn-reset-all" onclick="handleResetClick(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true" style="width:16px;height:16px;"></i>
+              <span id="reset-btn-label">Ulangi dari Awal</span>
+            </button>
+          </div>
+          <div id="act-save-status" style="font-size:0.92rem; font-weight:600; color:var(--positive);"></div>
+        </div>
+
+        <!-- Panel Cek Skor Kreativitas Mandiri -->
+        <div style="display: grid; gap: var(--space-lg);">
+          <div class="card card-grape" style="display: grid; gap: var(--space-md);">
+            <span class="kicker">Rapor Kreativitas Matematismu</span>
+            <h3 class="card-title">4 Tanda Pemecah Masalah Hebat</h3>
+            <p style="font-size:0.94rem; color:var(--on-surface-variant);">
+              Indikator di bawah otomatis menyala saat kamu mencoba misi di Fase 1, 2, dan 3!
+            </p>
+
+            <div class="rubric-list">
+              <div class="rubric-row">
+                <div>
+                  <strong>1. Kelancaran (Fluency)</strong>
+                  <div style="font-size:0.84rem; color:var(--on-surface-variant);">Punya min. 3 ide di Fase 1</div>
+                </div>
+                <span class="badge badge-warning" id="rubric-fluency">Belum</span>
+              </div>
+              <div class="rubric-row">
+                <div>
+                  <strong>2. Keluwesan (Flexibility)</strong>
+                  <div style="font-size:0.84rem; color:var(--on-surface-variant);">Coba min. 2 lab &amp; kuis di Fase 2</div>
+                </div>
+                <span class="badge badge-warning" id="rubric-flexibility">Belum</span>
+              </div>
+              <div class="rubric-row">
+                <div>
+                  <strong>3. Keaslian (Originality)</strong>
+                  <div style="font-size:0.84rem; color:var(--on-surface-variant);">Tulis ide unik di Fase 3</div>
+                </div>
+                <span class="badge badge-warning" id="rubric-originality">Belum</span>
+              </div>
+              <div class="rubric-row">
+                <div>
+                  <strong>4. Keterincian (Elaboration)</strong>
+                  <div style="font-size:0.84rem; color:var(--on-surface-variant);">Uraikan langkah &amp; refleksi</div>
+                </div>
+                <span class="badge badge-warning" id="rubric-elaboration">Belum</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-sky" style="display: grid; gap: var(--space-sm);">
+            <span class="kicker">Rangkuman Rumus Sahabatmu</span>
+            <h3 class="card-title">Biar Nggak Ketuker Saat Menghitung</h3>
+            <ul style="margin:0; padding-left:1.2rem; display:grid; gap:var(--space-xs); font-size:0.94rem;">
+              <li><strong>Untung / Rugi (%):</strong> Selisih Harga ÷ Modal × 100%</li>
+              <li><strong>Diskon:</strong> Harga Awal × (100% − %Diskon)</li>
+              <li><strong>Pajak (PPN):</strong> Harga Belanja × (100% + %Pajak)</li>
+              <li><strong>Bruto, Neto, Tara:</strong> Bruto = Neto + Tara</li>
+              <li><strong>Bunga Tunggal:</strong> Modal × %Bunga/thn × (Bulan ÷ 12)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-md); flex-wrap:wrap;">
+    <a href="/fase-2" class="btn btn-soft">&larr; Kembali ke Fase 2</a>
+    <a href="/" class="btn btn-secondary">Kembali ke Home &rarr;</a>
+  </div>
+</BaseLayout>

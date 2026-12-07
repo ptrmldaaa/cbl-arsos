@@ -1,0 +1,395 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Fase 2: Investigate — Lab Simulasi Aritmatika Sosial" activePage="fase-2">
+    <section id="fase-investigate" class="phase-section reveal">
+      <div class="phase-header">
+        <span class="kicker">
+          <i data-lucide="compass" aria-hidden="true" style="width:16px;height:16px;color:var(--secondary);"></i>
+          Fase 2 CBL: Investigate (Eksplorasi &amp; Uji Coba)
+        </span>
+        <h2 class="section-title">Lab Simulasi: Coba Berbagai Cara <em>Berhitung</em></h2>
+        <p>
+          Nggak harus selalu pakai satu rumus kaku! Di 4 lab interaktif ini, kamu bisa menggeser angka sesukamu dan melihat <strong>2 cara berbeda</strong> buat dapet jawaban yang sama. <em>(Melatih Keluwesan / Flexibility)</em>
+        </p>
+      </div>
+
+      <!-- LAB 1: UNTUNG & RUGI -->
+      <article class="card lab-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <span class="kicker">Lab 1 — Untung, Rugi, &amp; Persentase</span>
+            <h3 class="card-title">Simulator Jualan Boba &amp; Jajanan Kantin</h3>
+          </div>
+          <span class="badge badge-positive" id="lab1-status-badge">UNTUNG!</span>
+        </div>
+
+        <div class="asymmetric-grid">
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="field-group">
+              <label for="l1-modal-num">Modal / Harga Beli per Cup (Rp)</label>
+              <div style="display:grid; grid-template-columns: minmax(0,1fr) 130px; gap:var(--space-sm); align-items:center;">
+                <input type="range" id="l1-modal-slider" min="2000" max="20000" step="500" value="6000" oninput="syncL1ModalSlider(this.value)">
+                <input type="number" id="l1-modal-num" min="500" max="100000" step="500" value="6000" oninput="syncL1ModalNum(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="l1-jual-num">Harga Jual ke Pembeli per Cup (Rp)</label>
+              <div style="display:grid; grid-template-columns: minmax(0,1fr) 130px; gap:var(--space-sm); align-items:center;">
+                <input type="range" id="l1-jual-slider" min="2000" max="25000" step="500" value="8500" oninput="syncL1JualSlider(this.value)">
+                <input type="number" id="l1-jual-num" min="500" max="100000" step="500" value="8500" oninput="syncL1JualNum(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="l1-qty-num">Banyak Cup yang Terjual</label>
+              <div style="display:grid; grid-template-columns: minmax(0,1fr) 130px; gap:var(--space-sm); align-items:center;">
+                <input type="range" id="l1-qty-slider" min="1" max="100" step="1" value="40" oninput="syncL1QtySlider(this.value)">
+                <input type="number" id="l1-qty-num" min="1" max="1000" step="1" value="40" oninput="syncL1QtyNum(this.value)">
+              </div>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-pill">
+                <span class="kicker">Total Modal</span>
+                <span class="kpi-value tabular" id="l1-out-modal">Rp240.000</span>
+              </div>
+              <div class="kpi-pill">
+                <span class="kicker">Total Uang Masuk</span>
+                <span class="kpi-value is-grape tabular" id="l1-out-omzet">Rp340.000</span>
+              </div>
+              <div class="kpi-pill">
+                <span class="kicker" id="l1-out-diff-label">Total Untung</span>
+                <span class="kpi-value is-positive tabular" id="l1-out-diff">+Rp100.000</span>
+              </div>
+              <div class="kpi-pill">
+                <span class="kicker">Persentase</span>
+                <span class="kpi-value is-pink tabular" id="l1-out-pct">41,7%</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="svg-box">
+              <svg viewBox="0 0 320 155" width="100%" height="150" aria-label="Grafik perbandingan modal dan pemasukan">
+                <text x="16" y="24" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface-variant)">PERBANDINGAN MODAL VS UANG MASUK</text>
+                <!-- Bar Modal -->
+                <text x="16" y="54" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Modal</text>
+                <rect x="88" y="40" width="210" height="20" rx="10" fill="var(--surface-container-high)" />
+                <rect id="l1-bar-modal" x="88" y="40" width="120" height="20" rx="10" fill="var(--data-2)" />
+                <!-- Bar Jual -->
+                <text x="16" y="92" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Jual</text>
+                <rect x="88" y="78" width="210" height="20" rx="10" fill="var(--surface-container-high)" />
+                <rect id="l1-bar-jual" x="88" y="78" width="170" height="20" rx="10" fill="var(--data-1)" />
+                <!-- Bar Selisih -->
+                <text x="16" y="130" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Selisih</text>
+                <rect x="88" y="116" width="210" height="20" rx="10" fill="var(--surface-container-high)" />
+                <rect id="l1-bar-diff" x="88" y="116" width="50" height="20" rx="10" fill="var(--data-3)" />
+              </svg>
+            </div>
+
+            <div class="methods-grid">
+              <div class="method-box">
+                <span class="kicker" style="color:var(--primary);">Cara 1: Cari Selisih Dulu</span>
+                <p style="font-size:0.92rem;" id="l1-method1">
+                  1. Selisih per cup = Rp8.500 - Rp6.000 = Rp2.500<br>
+                  2. Persentase = (2.500 / 6.000) x 100% = <strong>41,7%</strong>
+                </p>
+              </div>
+              <div class="method-box alt">
+                <span class="kicker" style="color:var(--on-surface);">Cara 2: Bandingkan Langsung</span>
+                <p style="font-size:0.92rem;" id="l1-method2">
+                  1. Rasio jual ke modal = (8.500 / 6.000) x 100% = 141,7%<br>
+                  2. Karena lebih dari 100%, untungnya = 141,7% - 100% = <strong>41,7%</strong>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- LAB 2: DISKON & PAJAK -->
+      <article class="card card-sky lab-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <span class="kicker">Lab 2 — Diskon (Rabat) &amp; Pajak (PPN)</span>
+            <h3 class="card-title">Duel Promo Toko Sepatu: Diskon Ganda vs Diskon + Pajak</h3>
+          </div>
+          <span class="badge badge-sky" id="lab2-winner-badge">Toko A Lebih Hemat!</span>
+        </div>
+
+        <p style="color:var(--on-surface-variant); margin-bottom:var(--space-md);">
+          Banyak yang kira diskon <strong>30% + 10%</strong> itu sama dengan diskon <strong>40%</strong>! Yuk buktikan sendiri di kalkulator duel promo ini.
+        </p>
+
+        <div class="field-row" style="margin-bottom:var(--space-md);">
+          <div class="field-group">
+            <label for="l2-price">Harga Label Sepatu (Rp)</label>
+            <input type="number" id="l2-price" min="10000" max="5000000" step="10000" value="300000" oninput="updateLab2()">
+          </div>
+          <div class="field-group">
+            <label for="l2-a-d1">Toko A — Diskon 1 (%)</label>
+            <input type="number" id="l2-a-d1" min="0" max="90" step="1" value="30" oninput="updateLab2()">
+          </div>
+          <div class="field-group">
+            <label for="l2-a-d2">Toko A — Diskon Tambahan (%)</label>
+            <input type="number" id="l2-a-d2" min="0" max="90" step="1" value="10" oninput="updateLab2()">
+          </div>
+          <div class="field-group">
+            <label for="l2-a-tax">Toko A — Pajak PPN (%)</label>
+            <input type="number" id="l2-a-tax" min="0" max="30" step="1" value="0" oninput="updateLab2()">
+          </div>
+        </div>
+
+        <div class="field-row" style="margin-bottom:var(--space-lg);">
+          <div class="field-group">
+            <label for="l2-b-d1">Toko B — Diskon Langsung (%)</label>
+            <input type="number" id="l2-b-d1" min="0" max="90" step="1" value="38" oninput="updateLab2()">
+          </div>
+          <div class="field-group">
+            <label for="l2-b-tax">Toko B — Pajak PPN di Kasir (%)</label>
+            <input type="number" id="l2-b-tax" min="0" max="30" step="1" value="11" oninput="updateLab2()">
+          </div>
+          <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+            <button type="button" class="btn btn-soft" onclick="presetLab2('sepatu')">Reset Kasus Sepatu</button>
+            <button type="button" class="btn btn-soft" onclick="presetLab2('makan')">Contoh Traktir PPN 11%</button>
+          </div>
+        </div>
+
+        <div class="asymmetric-grid">
+          <div class="kpi-grid">
+            <div class="kpi-pill">
+              <span class="kicker" style="color:var(--primary);">Bayar di Toko A</span>
+              <span class="kpi-value is-pink tabular" id="l2-out-a">Rp189.000</span>
+              <span style="font-size:0.86rem; color:var(--on-surface-variant);" id="l2-desc-a">Diskon asli: 37%</span>
+            </div>
+            <div class="kpi-pill">
+              <span class="kicker" style="color:var(--secondary);">Bayar di Toko B</span>
+              <span class="kpi-value is-grape tabular" id="l2-out-b">Rp206.460</span>
+              <span style="font-size:0.86rem; color:var(--on-surface-variant);" id="l2-desc-b">Setelah diskon 38% lalu +11% PPN</span>
+            </div>
+            <div class="kpi-pill">
+              <span class="kicker">Selisih Hemat</span>
+              <span class="kpi-value is-positive tabular" id="l2-out-save">Rp17.460</span>
+              <span style="font-size:0.86rem; color:var(--on-surface-variant);" id="l2-desc-save">Lumayan buat jajan bakso!</span>
+            </div>
+          </div>
+
+          <div class="methods-grid">
+            <div class="method-box">
+              <span class="kicker" style="color:var(--primary);">Cara 1: Hitung Bertahap</span>
+              <p style="font-size:0.9rem;" id="l2-m1"></p>
+            </div>
+            <div class="method-box alt">
+              <span class="kicker">Cara 2: Pakai Persen Sisa Bayar</span>
+              <p style="font-size:0.9rem;" id="l2-m2"></p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- LAB 3: BRUTO, NETO, TARA -->
+      <article class="card card-grape lab-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <span class="kicker">Lab 3 — Bruto, Neto, &amp; Tara</span>
+            <h3 class="card-title">Timbangan Kemasan: Berapa Isi Bersih yang Kamu Bayar?</h3>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);">
+            <button type="button" class="btn btn-soft" onclick="presetLab3(1050, 50, 85000)">Bubuk Boba 1 kg</button>
+            <button type="button" class="btn btn-soft" onclick="presetLab3(250, 30, 15000)">Snack Kaleng 250g</button>
+            <button type="button" class="btn btn-soft" onclick="presetLab3(25000, 500, 340000)">Karung Beras 25 kg</button>
+          </div>
+        </div>
+
+        <div class="asymmetric-grid">
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="field-group">
+              <label for="l3-bruto-num">Bruto / Berat Kotor (Isi + Bungkus) dalam gram</label>
+              <div style="display:grid; grid-template-columns: minmax(0,1fr) 130px; gap:var(--space-sm); align-items:center;">
+                <input type="range" id="l3-bruto-slider" min="100" max="5000" step="50" value="1050" oninput="syncL3BrutoSlider(this.value)">
+                <input type="number" id="l3-bruto-num" min="10" max="50000" step="10" value="1050" oninput="syncL3BrutoNum(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="l3-tara-num">Tara / Berat Bungkus Saja dalam gram</label>
+              <div style="display:grid; grid-template-columns: minmax(0,1fr) 130px; gap:var(--space-sm); align-items:center;">
+                <input type="range" id="l3-tara-slider" min="0" max="1000" step="10" value="50" oninput="syncL3TaraSlider(this.value)">
+                <input type="number" id="l3-tara-num" min="0" max="10000" step="5" value="50" oninput="syncL3TaraNum(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="l3-harga">Harga Beli Satu Kemasan (Rp)</label>
+              <input type="number" id="l3-harga" min="1000" max="1000000" step="1000" value="85000" oninput="updateLab3()">
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-pill">
+                <span class="kicker">Neto (Isi Bersih)</span>
+                <span class="kpi-value is-positive tabular" id="l3-out-neto">1.000 g</span>
+              </div>
+              <div class="kpi-pill">
+                <span class="kicker">Persen Tara</span>
+                <span class="kpi-value is-grape tabular" id="l3-out-pct-tara">4,8%</span>
+              </div>
+              <div class="kpi-pill">
+                <span class="kicker">Harga per 100g Isi</span>
+                <span class="kpi-value is-pink tabular" id="l3-out-per100">Rp8.500</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="svg-box">
+              <svg viewBox="0 0 320 165" width="100%" height="160" aria-label="Ilustrasi proporsi neto dan tara dalam kemasan">
+                <text x="16" y="22" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface-variant)">ANATOMI KEMASAN (BRUTO = NETO + TARA)</text>
+                <!-- Kotak Kemasan (Tara) -->
+                <rect x="24" y="38" width="272" height="72" rx="18" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="3" />
+                <!-- Isi Bersih (Neto) -->
+                <rect id="l3-svg-neto" x="36" y="48" width="228" height="52" rx="12" fill="var(--tertiary)" />
+                <text x="150" y="79" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="14" font-weight="800" fill="var(--on-surface)" id="l3-svg-label">Neto: 1.000 g (95,2%)</text>
+                <!-- Label bawah -->
+                <rect x="24" y="122" width="16" height="16" rx="8" fill="var(--tertiary)" />
+                <text x="46" y="135" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Neto (Isi Bersih)</text>
+                <rect x="172" y="122" width="16" height="16" rx="8" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="2" />
+                <text x="194" y="135" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Tara (Bungkus)</text>
+              </svg>
+            </div>
+
+            <div class="methods-grid">
+              <div class="method-box">
+                <span class="kicker" style="color:var(--primary);">Cara 1: Kurangi Langsung</span>
+                <p style="font-size:0.9rem;" id="l3-m1"></p>
+              </div>
+              <div class="method-box alt">
+                <span class="kicker">Cara 2: Pakai Persentase</span>
+                <p style="font-size:0.9rem;" id="l3-m2"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- LAB 4: BUNGA TUNGGAL -->
+      <article class="card lab-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <span class="kicker">Lab 4 — Bunga Tunggal</span>
+            <h3 class="card-title">Mesin Waktu Tabungan Koperasi Sekolah</h3>
+          </div>
+          <span class="badge" id="l4-badge">Nabung 8 Bulan</span>
+        </div>
+
+        <div class="asymmetric-grid">
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="field-group">
+              <label for="l4-modal-num">Uang Tabungan Awal (Rp)</label>
+              <div style="display:grid; grid-template-columns: minmax(0,1fr) 140px; gap:var(--space-sm); align-items:center;">
+                <input type="range" id="l4-modal-slider" min="100000" max="5000000" step="100000" value="1000000" oninput="syncL4ModalSlider(this.value)">
+                <input type="number" id="l4-modal-num" min="50000" max="20000000" step="50000" value="1000000" oninput="syncL4ModalNum(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="l4-rate-num">Bunga Tunggal per Tahun (%)</label>
+              <div style="display:grid; grid-template-columns: minmax(0,1fr) 140px; gap:var(--space-sm); align-items:center;">
+                <input type="range" id="l4-rate-slider" min="1" max="15" step="0.5" value="6" oninput="syncL4RateSlider(this.value)">
+                <input type="number" id="l4-rate-num" min="0.5" max="30" step="0.5" value="6" oninput="syncL4RateNum(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="l4-months-num">Lama Menabung (Bulan)</label>
+              <div style="display:grid; grid-template-columns: minmax(0,1fr) 140px; gap:var(--space-sm); align-items:center;">
+                <input type="range" id="l4-months-slider" min="1" max="36" step="1" value="8" oninput="syncL4MonthsSlider(this.value)">
+                <input type="number" id="l4-months-num" min="1" max="60" step="1" value="8" oninput="syncL4MonthsNum(this.value)">
+              </div>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-pill">
+                <span class="kicker">Tambahan Bunga</span>
+                <span class="kpi-value is-positive tabular" id="l4-out-interest">+Rp40.000</span>
+              </div>
+              <div class="kpi-pill">
+                <span class="kicker">Total Tabungan Akhir</span>
+                <span class="kpi-value is-pink tabular" id="l4-out-total">Rp1.040.000</span>
+              </div>
+            </div>
+
+            <div class="methods-grid">
+              <div class="method-box">
+                <span class="kicker" style="color:var(--primary);">Cara 1: Hitung per Bulan</span>
+                <p style="font-size:0.9rem;" id="l4-m1"></p>
+              </div>
+              <div class="method-box alt">
+                <span class="kicker">Cara 2: Pakai Pecahan n/12</span>
+                <p style="font-size:0.9rem;" id="l4-m2"></p>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: grid; gap: var(--space-sm);">
+            <span class="kicker">Pertumbuhan Uangmu Tiap Bulan</span>
+            <div class="chart-wrap">
+              <canvas id="l4-chart" aria-label="Grafik pertumbuhan tabungan bunga tunggal"></canvas>
+            </div>
+            <p style="font-size:0.88rem; color:var(--on-surface-variant);">
+              Garis pink menunjukkan tabunganmu yang berbunga tiap bulan, sementara garis ungu putus-putus adalah uang yang diam saja di celengan biasa.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- CEK PEMAHAMAN KILAT -->
+      <article class="card card-sky">
+        <div style="display:grid; gap:var(--space-md);">
+          <div>
+            <span class="kicker">Cek Pemahaman Kilat</span>
+            <h3 class="card-title">Tes Santai: Udah Kebayang Belum Cara Hitungnya?</h3>
+            <p style="color:var(--on-surface-variant);">Klik jawaban yang menurutmu paling pas. Kalau salah, santai aja — bakal dikasih petunjuk langsung buat coba lagi!</p>
+          </div>
+
+          <div class="quiz-item" id="quiz-q1">
+            <p><strong>1.</strong> Kamu beli 1 pack pensil isi 10 batang seharga Rp25.000, lalu dijual satuan Rp3.000/batang. Untung atau rugi?</p>
+            <div class="quiz-options">
+              <button type="button" class="btn quiz-opt" onclick="answerQuiz(1, 'a', this)">A. Untung Rp5.000 (20%)</button>
+              <button type="button" class="btn quiz-opt" onclick="answerQuiz(1, 'b', this)">B. Rugi Rp5.000 (20%)</button>
+              <button type="button" class="btn quiz-opt" onclick="answerQuiz(1, 'c', this)">C. Untung Rp3.000 (12%)</button>
+            </div>
+            <div id="quiz-fb-1" style="font-size:0.92rem;"></div>
+          </div>
+
+          <div class="quiz-item" id="quiz-q2">
+            <p><strong>2.</strong> Sekotak keripik tertulis Bruto 500 gram dan Tara 10%. Berapa gram keripik bersih (Neto) di dalamnya?</p>
+            <div class="quiz-options">
+              <button type="button" class="btn quiz-opt" onclick="answerQuiz(2, 'a', this)">A. 490 gram</button>
+              <button type="button" class="btn quiz-opt" onclick="answerQuiz(2, 'b', this)">B. 450 gram</button>
+              <button type="button" class="btn quiz-opt" onclick="answerQuiz(2, 'c', this)">C. 550 gram</button>
+            </div>
+            <div id="quiz-fb-2" style="font-size:0.92rem;"></div>
+          </div>
+
+          <div class="quiz-item" id="quiz-q3">
+            <p><strong>3.</strong> Jaket seharga Rp200.000 mendapat diskon 25%. Setelah diskon, ada pajak PPN 10% di kasir. Berapa total yang harus dibayar?</p>
+            <div class="quiz-options">
+              <button type="button" class="btn quiz-opt" onclick="answerQuiz(3, 'a', this)">A. Rp170.000</button>
+              <button type="button" class="btn quiz-opt" onclick="answerQuiz(3, 'b', this)">B. Rp165.000</button>
+              <button type="button" class="btn quiz-opt" onclick="answerQuiz(3, 'c', this)">C. Rp150.000</button>
+            </div>
+            <div id="quiz-fb-3" style="font-size:0.92rem;"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========================================================= -->
+
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-md); flex-wrap:wrap;">
+    <a href="/fase-1" class="btn btn-soft">&larr; Kembali ke Fase 1</a>
+    <a href="/fase-3" class="btn btn-primary">Lanjut ke Fase 3: Act &rarr;</a>
+  </div>
+</BaseLayout>

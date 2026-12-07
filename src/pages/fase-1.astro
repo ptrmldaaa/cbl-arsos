@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Fase 1: Engage — Aritmatika Sosial CBL" activePage="fase-1">
+    <section id="fase-engage" class="phase-section reveal">
+      <div class="phase-header">
+        <span class="kicker">
+          <i data-lucide="flame" aria-hidden="true" style="width:16px;height:16px;color:var(--primary);"></i>
+          Fase 1 CBL: Engage (Kenali Tantangannya)
+        </span>
+        <h2 class="section-title">Pilih Tantangan Nyata &amp; Cetuskan <em>Ide!</em></h2>
+        <p>
+          <strong>Ide Besar:</strong> Jajan, belanja, dan jualan itu butuh strategi biar nggak ketipu promo dan nggak tekor.
+          Pilih salah satu kasus seru di bawah ini, lalu tulis sebanyak mungkin ide awalmu! <em>(Melatih Kelancaran / Fluency)</em>
+        </p>
+      </div>
+
+      <!-- 3 Kartu Tantangan Dunia Nyata -->
+      <div class="card-grid" role="group" aria-label="Pilihan Tantangan Dunia Nyata">
+        <button type="button" class="card challenge-card is-selected" id="ch-btn-boba" onclick="selectChallenge('boba')">
+          <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+            <span class="badge">Misi Kantin &amp; Bazar</span>
+            <i data-lucide="cup-soda" aria-hidden="true" style="color:var(--primary);"></i>
+          </div>
+          <h3 class="card-title">Bisnis Boba "BobaCeria" Kelas 7A</h3>
+          <p style="font-size:0.95rem; color:var(--on-surface-variant);">
+            Modal bahan Rp240.000 untuk 40 cup. Bubuk boba dibeli kemasan 1 kg (ada berat bungkusnya!). Gimana cara jualnya biar untung minimal 25% tapi harga tetap ramah uang saku teman?
+          </p>
+          <span class="kicker" style="color:var(--primary);">Topik: Untung-Rugi, Bruto-Neto-Tara</span>
+        </button>
+
+        <button type="button" class="card challenge-card" id="ch-btn-sepatu" onclick="selectChallenge('sepatu')">
+          <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+            <span class="badge badge-sky">Misi Belanja Pintar</span>
+            <i data-lucide="shopping-bag" aria-hidden="true" style="color:var(--secondary);"></i>
+          </div>
+          <h3 class="card-title">Duel Promo Sepatu Olahraga</h3>
+          <p style="font-size:0.95rem; color:var(--on-surface-variant);">
+            Harga sepatu Rp300.000. Toko A kasih diskon ganda 30% + 10%. Toko B kasih diskon langsung 38%, tapi di kasir kena pajak PPN 11%. Mana yang paling hemat?
+          </p>
+          <span class="kicker" style="color:var(--secondary);">Topik: Diskon &amp; Pajak</span>
+        </button>
+
+        <button type="button" class="card challenge-card" id="ch-btn-tabungan" onclick="selectChallenge('tabungan')">
+          <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+            <span class="badge badge-grape">Misi Koperasi Sekolah</span>
+            <i data-lucide="piggy-bank" aria-hidden="true" style="color:var(--secondary);"></i>
+          </div>
+          <h3 class="card-title">Uang Kas &amp; Tabungan Berbunga</h3>
+          <p style="font-size:0.95rem; color:var(--on-surface-variant);">
+            Uang kas kelas Rp1.000.000 mau disimpan 8 bulan buat acara akhir tahun. Koperasi kasih bunga tunggal 6% per tahun. Berapa tambahannya dibanding simpan di celengan biasa?
+          </p>
+          <span class="kicker" style="color:var(--primary);">Topik: Bunga Tunggal</span>
+        </button>
+      </div>
+
+      <!-- Papan Brainstorming Ide (Fluency) -->
+      <div class="card card-grape">
+        <div class="asymmetric-grid">
+          <div style="display: grid; gap: var(--space-md);">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+              <span class="kicker">Papan Ide Kilat (Kelancaran Berpikir)</span>
+              <span class="badge badge-grape tabular" id="idea-counter">0 Ide Terkumpul</span>
+            </div>
+            <h3 class="card-title" id="active-challenge-title">Fokus Misi: Bisnis Boba "BobaCeria" Kelas 7A</h3>
+            <p id="active-challenge-prompt" style="color: var(--on-surface-variant);">
+              Sebelum ngitung pakai kalkulator, coba deh tulis ide apa aja yang kepikiran: mulai dari harga jual, paket promo, sampai cara ngehemat kemasan!
+            </p>
+
+            <div class="idea-input-row">
+              <div class="field-group">
+                <label for="idea-input">Tulis 1 ide cepatmu di sini</label>
+                <input type="text" id="idea-input" placeholder="Misal: Jual Rp8.000/cup atau bikin promo beli 2 lebih hemat" onkeydown="handleIdeaKey(event)">
+              </div>
+              <button type="button" class="btn btn-primary" onclick="addIdea()">
+                <i data-lucide="plus" aria-hidden="true" style="width:18px;height:18px;"></i>
+                Tambah Ide
+              </button>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+              <button type="button" class="btn btn-soft" onclick="addStarterIdea()">
+                <i data-lucide="lightbulb" aria-hidden="true" style="width:16px;height:16px;"></i>
+                Butuh Pancingan? Klik di sini
+              </button>
+              <span id="idea-feedback" style="font-size:0.9rem; color:var(--on-surface-variant);"></span>
+            </div>
+          </div>
+
+          <div style="display: grid; gap: var(--space-sm);">
+            <span class="kicker">Daftar Ide yang Sudah Kamu Cetuskan</span>
+            <div id="idea-list" class="chip-list"></div>
+            <p id="idea-empty" style="font-size:0.92rem; color:var(--on-surface-variant); background:var(--surface-container); padding:var(--space-md); border-radius:var(--rounded);">
+              Belum ada ide nih. Yuk ketik minimal <strong>3 ide bebas</strong> biar otakmu makin lancar memunculkan banyak kemungkinan!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-md); flex-wrap:wrap;">
+    <a href="/" class="btn btn-soft">&larr; Kembali ke Home</a>
+    <a href="/fase-2" class="btn btn-primary">Lanjut ke Fase 2: Investigate &rarr;</a>
+  </div>
+</BaseLayout>
