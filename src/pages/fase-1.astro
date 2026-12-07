@@ -4,14 +4,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <BaseLayout title="Fase 1: Engage — Pilih Materi & Ide Awal" activePage="fase-1">
   <section id="fase-engage" class="phase-section reveal">
     <div class="phase-header">
-      <span class="kicker">
-        <i data-lucide="flame" aria-hidden="true" style="width:16px;height:16px;color:var(--primary);"></i>
-        Fase 1 CBL: Engage (Pilih Pintu Masuk Materimu)
-      </span>
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+        <span class="kicker">
+          <i data-lucide="flame" aria-hidden="true" style="width:16px;height:16px;color:var(--primary);"></i>
+          Fase 1 CBL: Engage (Pilih Materi &amp; Cetuskan Ide)
+        </span>
+        <span class="badge badge-grape tabular" id="fase1-topic-progress">0 / 4 Materi Tuntas</span>
+      </div>
       <h2 class="section-title">Pilih Topik Tantangan &amp; Cetuskan <em>Ide!</em></h2>
       <p>
-        <strong>Ide Besar:</strong> Jajan, belanja, menimbang kemasan, dan menabung itu butuh strategi biar nggak ketipu promo dan nggak tekor.
-        Pilih <strong>1 dari 4 materi</strong> di bawah sebagai fokus pertamamu, lalu tulis minimal <strong>3 ide awal</strong> terkait kasusnya! <em>(Melatih Kelancaran / Fluency)</em>
+        Pilih <strong>1 materi</strong> yang mau kamu pelajari sekarang, lalu tulis minimal <strong>2 ide awal</strong> khusus untuk materi tersebut sebelum masuk ke Lab Fase 2. Ulangi hingga ke-4 materi tuntas!
       </p>
     </div>
 
@@ -19,49 +21,49 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <button type="button" class="card challenge-card is-selected" id="ch-btn-lab1" onclick="selectChallenge('lab1')">
         <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
           <span class="badge">Materi 1: Untung &amp; Rugi</span>
-          <i data-lucide="cup-soda" aria-hidden="true" style="color:var(--primary);"></i>
+          <span class="badge badge-warning" id="card-status-lab1">Belum</span>
         </div>
         <h3 class="card-title">Bisnis Boba "BobaCeria" Kelas 7A</h3>
         <p style="font-size:0.95rem; color:var(--on-surface-variant);">
           Modal bahan Rp240.000 untuk 40 cup. Gimana cara menentukan harga jual biar untung minimal 25% tapi tetap ramah uang saku teman?
         </p>
-        <span class="kicker" style="color:var(--primary);">Buka Lab 1 di Fase 2</span>
+        <span class="kicker" style="color:var(--primary);">Klik untuk tulis ide Materi 1</span>
       </button>
 
       <button type="button" class="card challenge-card" id="ch-btn-lab2" onclick="selectChallenge('lab2')">
         <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
           <span class="badge badge-sky">Materi 2: Diskon &amp; Pajak</span>
-          <i data-lucide="shopping-bag" aria-hidden="true" style="color:var(--tertiary);"></i>
+          <span class="badge badge-warning" id="card-status-lab2">Belum</span>
         </div>
         <h3 class="card-title">Duel Promo Sepatu Olahraga</h3>
         <p style="font-size:0.95rem; color:var(--on-surface-variant);">
           Harga sepatu Rp300.000. Toko A kasih diskon ganda 30% + 10%. Toko B kasih diskon 38%, tapi kena pajak PPN 11%. Mana yang paling hemat?
         </p>
-        <span class="kicker" style="color:var(--tertiary);">Buka Lab 2 di Fase 2</span>
+        <span class="kicker" style="color:var(--tertiary);">Klik untuk tulis ide Materi 2</span>
       </button>
 
       <button type="button" class="card challenge-card" id="ch-btn-lab3" onclick="selectChallenge('lab3')">
         <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
           <span class="badge badge-grape">Materi 3: Bruto, Neto, Tara</span>
-          <i data-lucide="package" aria-hidden="true" style="color:var(--secondary);"></i>
+          <span class="badge badge-warning" id="card-status-lab3">Belum</span>
         </div>
         <h3 class="card-title">Cek Isi Bersih Kemasan Camilan</h3>
         <p style="font-size:0.95rem; color:var(--on-surface-variant);">
           Membeli bubuk boba atau snack kemasan 1.050 g seharga Rp85.000, ternyata berat bungkusnya 50 g. Berapa isi bersih yang benar-benar kita bayar?
         </p>
-        <span class="kicker" style="color:var(--secondary);">Buka Lab 3 di Fase 2</span>
+        <span class="kicker" style="color:var(--secondary);">Klik untuk tulis ide Materi 3</span>
       </button>
 
       <button type="button" class="card challenge-card" id="ch-btn-lab4" onclick="selectChallenge('lab4')">
         <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
           <span class="badge">Materi 4: Bunga Tunggal</span>
-          <i data-lucide="piggy-bank" aria-hidden="true" style="color:var(--primary);"></i>
+          <span class="badge badge-warning" id="card-status-lab4">Belum</span>
         </div>
         <h3 class="card-title">Uang Kas &amp; Tabungan Berbunga</h3>
         <p style="font-size:0.95rem; color:var(--on-surface-variant);">
           Uang kas kelas Rp1.000.000 mau disimpan 8 bulan di koperasi dengan bunga tunggal 6% per tahun. Berapa tambahannya dibanding celengan biasa?
         </p>
-        <span class="kicker" style="color:var(--primary);">Buka Lab 4 di Fase 2</span>
+        <span class="kicker" style="color:var(--primary);">Klik untuk tulis ide Materi 4</span>
       </button>
     </div>
 
@@ -69,17 +71,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="asymmetric-grid">
         <div style="display: grid; gap: var(--space-md);">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm);">
-            <span class="kicker">Papan Ide Kilat (Sesuai Materi Pilihanmu)</span>
-            <span class="badge badge-grape tabular" id="idea-counter">0 Ide Terkumpul</span>
+            <span class="kicker">Papan Ide Kilat (Khusus Materi Terpilih)</span>
+            <span class="badge badge-grape tabular" id="idea-counter">0 / 2 Ide Minimal</span>
           </div>
           <h3 class="card-title" id="active-challenge-title">Fokus Materi 1: Untung &amp; Rugi (Bisnis Boba)</h3>
           <p id="active-challenge-prompt" style="color: var(--on-surface-variant);">
-            Sebelum menghitung pakai rumus, tulis minimal 3 ide awalmu terkait kasus di atas!
+            Tulis minimal 2 ide awalmu khusus untuk materi ini sebelum masuk ke Lab Fase 2!
           </p>
 
           <div class="idea-input-row">
             <div class="field-group">
-              <label for="idea-input">Tulis 1 ide cepatmu di sini</label>
+              <label for="idea-input">Tulis 1 ide cepatmu untuk materi ini</label>
               <input type="text" id="idea-input" placeholder="Ketik idemu lalu tekan Enter atau klik Tambah Ide" onkeydown="handleIdeaKey(event)">
             </div>
             <button type="button" class="btn btn-primary" onclick="addIdea()">
@@ -97,10 +99,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
 
         <div style="display: grid; gap: var(--space-sm);">
-          <span class="kicker">Daftar Ide yang Sudah Kamu Cetuskan</span>
+          <span class="kicker">Daftar Ide untuk Materi Ini</span>
           <div id="idea-list" class="chip-list"></div>
           <p id="idea-empty" style="font-size:0.92rem; color:var(--on-surface-variant); background:var(--surface-container); padding:var(--space-md); border-radius:var(--rounded);">
-            Belum ada ide nih. Yuk ketik minimal <strong>3 ide bebas</strong> untuk membuka Lab di Fase 2!
+            Belum ada ide untuk materi ini. Yuk ketik minimal <strong>2 ide</strong> untuk membuka Lab materi ini di Fase 2!
           </p>
         </div>
       </div>
@@ -109,13 +111,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="carryover-box" id="fase1-bridge-box">
       <span class="kicker" style="color:var(--secondary);">Jembatan Menuju Fase 2 (Investigate)</span>
       <p style="font-size:0.95rem;" id="fase1-bridge-text">
-        Setelah mengumpulkan 3 ide, kamu akan langsung masuk ke <strong>Lab 1 (Untung &amp; Rugi)</strong> untuk mempelajari cara hitungnya dan membuktikan idemu, lalu menuntaskan 3 materi lainnya!
+        Setelah mengumpulkan minimal 2 ide untuk materi ini, kamu akan langsung masuk ke <strong>Lab 1 (Untung &amp; Rugi)</strong> di Fase 2.
       </p>
     </div>
   </section>
 
   <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-md); flex-wrap:wrap;">
     <a href="/" class="btn btn-soft">&larr; Kembali ke Home</a>
-    <a href="/fase-2" id="fase1-next-btn" class="btn btn-primary is-locked" aria-disabled="true" tabindex="-1">Tulis min. 3 ide untuk uji di Fase 2</a>
+    <a href="/fase-2" id="fase1-next-btn" class="btn btn-primary is-locked" aria-disabled="true" tabindex="-1">Tulis min. 2 ide untuk masuk ke Lab Fase 2</a>
   </div>
 </BaseLayout>

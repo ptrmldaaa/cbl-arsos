@@ -1,9 +1,9 @@
-    // =========================================================
+// =========================================================
     // STATE MANAGEMENT & INITIALIZATION
     // =========================================================
     var appState = {
       selectedChallenge: 'lab1',
-      ideas: [],
+      ideasByTopic: { lab1: [], lab2: [], lab3: [], lab4: [] },
       exploredLabs: { lab1: false, lab2: false, lab3: false, lab4: false },
       quizCorrect: { q1: false, q2: false, q3: false, q4: false },
       act: {
@@ -22,8 +22,8 @@
     var CHALLENGE_META = {
       lab1: {
         title: `Fokus Materi 1: Untung & Rugi (Bisnis Boba "BobaCeria")`,
-        prompt: `Sebelum membuka Lab 1 di Fase 2, tulis minimal 3 ide awalmu tentang harga jual, target untung, atau strategi jualan boba!`,
-        bridge: `Setelah mengumpulkan 3 ide, kamu akan langsung masuk ke <strong>Lab 1 (Untung & Rugi)</strong> untuk mempelajari cara hitungnya dan membuktikan idemu, lalu menuntaskan 3 materi lainnya!`,
+        prompt: `Sebelum membuka Lab 1 di Fase 2, tulis minimal 2 ide awalmu tentang harga jual, target untung, atau strategi jualan boba!`,
+        bridge: `Setelah mengumpulkan 2 ide, kamu akan langsung masuk ke <strong>Lab 1 (Untung & Rugi)</strong> untuk mempelajari cara hitungnya dan membuktikan idemu!`,
         starters: [
           `Jual Rp8.000 per cup biar dapet untung pas Rp2.000 per gelas`,
           `Kasih diskon Rp1.000 kalau teman bawa tumbler sendiri biar hemat modal gelas`,
@@ -33,7 +33,7 @@
       lab2: {
         title: `Fokus Materi 2: Diskon & Pajak (Duel Promo Sepatu)`,
         prompt: `Kira-kira trik apa aja yang bisa dipakai biar tahu toko mana yang paling murah tanpa ketipu tulisan diskon gede?`,
-        bridge: `Setelah mengumpulkan 3 ide, kamu akan langsung masuk ke <strong>Lab 2 (Diskon & Pajak PPN)</strong> untuk menguji trik hitunganmu, lalu menuntaskan 3 materi lainnya!`,
+        bridge: `Setelah mengumpulkan 2 ide, kamu akan langsung masuk ke <strong>Lab 2 (Diskon & Pajak PPN)</strong> untuk menguji trik hitunganmu!`,
         starters: [
           `Hitung harga setelah diskon pertama dulu, baru potong diskon kedua`,
           `Jangan lupa tambahin PPN 11% ke harga akhir Toko B`,
@@ -43,7 +43,7 @@
       lab3: {
         title: `Fokus Materi 3: Bruto, Neto, Tara (Kemasan Camilan)`,
         prompt: `Bagaimana caramu memastikan isi bersih barang yang dibeli benar-benar sepadan dengan harganya?`,
-        bridge: `Setelah mengumpulkan 3 ide, kamu akan langsung masuk ke <strong>Lab 3 (Bruto, Neto, Tara)</strong> untuk menimbang proporsi isi bersihnya, lalu menuntaskan 3 materi lainnya!`,
+        bridge: `Setelah mengumpulkan 2 ide, kamu akan langsung masuk ke <strong>Lab 3 (Bruto, Neto, Tara)</strong> untuk menimbang proporsi isi bersihnya!`,
         starters: [
           `Kurangi berat kotor dengan berat bungkus untuk mencari isi bersih (neto)`,
           `Bandingkan harga per 100 gram isi bersih antar merek kemasan`,
@@ -53,7 +53,7 @@
       lab4: {
         title: `Fokus Materi 4: Bunga Tunggal (Tabungan Koperasi)`,
         prompt: `Bagaimana ide terbaikmu mengelola uang kas Rp1.000.000 selama 8 bulan supaya aman sekaligus bertambah?`,
-        bridge: `Setelah mengumpulkan 3 ide, kamu akan langsung masuk ke <strong>Lab 4 (Bunga Tunggal)</strong> untuk melihat grafik pertumbuhannya, lalu menuntaskan 3 materi lainnya!`,
+        bridge: `Setelah mengumpulkan 2 ide, kamu akan langsung masuk ke <strong>Lab 4 (Bunga Tunggal)</strong> untuk melihat grafik pertumbuhannya!`,
         starters: [
           `Simpan Rp800.000 di koperasi berbunga dan sisanya Rp200.000 buat dana darurat`,
           `Hitung dulu bunga per bulan (6% dibagi 12 bulan = 0,5% sebulan)`,
@@ -107,6 +107,21 @@
       } catch (e) {}
     }
 
+    function getTopicIdeas(key) {
+      var k = CHALLENGE_META[key] ? key : 'lab1';
+      if (!appState.ideasByTopic) appState.ideasByTopic = { lab1: [], lab2: [], lab3: [], lab4: [] };
+      if (!Array.isArray(appState.ideasByTopic[k])) appState.ideasByTopic[k] = [];
+      return appState.ideasByTopic[k];
+    }
+
+    function getAllIdeasFlat() {
+      var all = [];
+      ['lab1', 'lab2', 'lab3', 'lab4'].forEach(function(k) {
+        getTopicIdeas(k).forEach(function(txt) { all.push(`[${k.toUpperCase()}] ${txt}`); });
+      });
+      return all;
+    }
+
     function updateProgressAndRubric() {
       var st = getPhaseStatus();
       var fluencyDone = st.fase1Done;
@@ -127,7 +142,7 @@
       if (label) label.textContent = `${doneCount} / 4 Misi Selesai`;
 
       if (hint) {
-        if (doneCount === 0) hint.textContent = `Yuk mulai dari Fase 1 di bawah buat ngumpulin 3 ide pertamamu!`;
+        if (doneCount === 0) hint.textContent = `Yuk mulai dari Fase 1 di bawah buat ngumpulin 2 ide pertamamu!`;
         else if (doneCount < 4) hint.textContent = `Keren! Kamu sudah menyelesaikan ${doneCount} dari 4 indikator kreativitas CBL. Lanjutkan!`;
         else hint.textContent = `Luar biasa! Ke-4 misi kreativitas (Lancar, Luwes, Asli, Rinci) sudah kamu selesaikan!`;
       }
@@ -175,6 +190,7 @@
       if (p) p.textContent = CHALLENGE_META[key].prompt;
       if (b && CHALLENGE_META[key].bridge) b.innerHTML = CHALLENGE_META[key].bridge;
 
+      renderIdeas();
       persistState();
     }
 
@@ -182,16 +198,20 @@
       var list = document.getElementById('idea-list');
       var empty = document.getElementById('idea-empty');
       var counter = document.getElementById('idea-counter');
-      if (!list || !empty || !counter) return;
+      if (!list || !empty || !counter) {
+        updateProgressAndRubric();
+        return;
+      }
 
-      counter.textContent = `${appState.ideas.length} Ide Terkumpul`;
+      var topicIdeas = getTopicIdeas(appState.selectedChallenge);
+      counter.textContent = `${topicIdeas.length} / 2 Ide Minimal`;
       list.innerHTML = '';
 
-      if (appState.ideas.length === 0) {
+      if (topicIdeas.length === 0) {
         empty.style.display = 'block';
       } else {
         empty.style.display = 'none';
-        appState.ideas.forEach(function(txt, idx) {
+        topicIdeas.forEach(function(txt, idx) {
           var chip = document.createElement('span');
           chip.className = 'idea-chip';
 
@@ -222,9 +242,9 @@
         if (fb) fb.textContent = `Tulis ide singkat minimal 3 huruf ya!`;
         return;
       }
-      appState.ideas.push(val);
+      getTopicIdeas(appState.selectedChallenge).push(val);
       input.value = '';
-      if (fb) fb.textContent = `Ide ditambahkan! Coba cari ide lain lagi kalau masih kepikiran.`;
+      if (fb) fb.textContent = `Ide ditambahkan untuk materi ini!`;
       renderIdeas();
       persistState();
     }
@@ -237,21 +257,22 @@
     }
 
     function addStarterIdea() {
+      var topicIdeas = getTopicIdeas(appState.selectedChallenge);
       var starters = CHALLENGE_META[appState.selectedChallenge].starters;
-      var next = starters.find(function(s) { return appState.ideas.indexOf(s) === -1; });
+      var next = starters.find(function(s) { return topicIdeas.indexOf(s) === -1; });
       var fb = document.getElementById('idea-feedback');
       if (!next) {
-        if (fb) fb.textContent = `Semua contoh pancingan sudah masuk! Sekarang coba ketik ide aslimu sendiri ya.`;
+        if (fb) fb.textContent = `Semua contoh pancingan materi ini sudah masuk!`;
         return;
       }
-      appState.ideas.push(next);
-      if (fb) fb.textContent = `Ide pemantik masuk! Sekarang kamu bisa modifikasi atau tambah ide baru.`;
+      topicIdeas.push(next);
+      if (fb) fb.textContent = `Ide pemantik masuk!`;
       renderIdeas();
       persistState();
     }
 
     function removeIdea(idx) {
-      appState.ideas.splice(idx, 1);
+      getTopicIdeas(appState.selectedChallenge).splice(idx, 1);
       renderIdeas();
       persistState();
     }
@@ -792,8 +813,8 @@
         `Misi Dipilih: ${missionLabel}`,
         ``,
         `--- FASE 1 (ENGAGE): IDE AWAL (FLUENCY) ---`,
-        appState.ideas.length > 0
-          ? appState.ideas.map(function(id, i) { return `${i + 1}. ${id}`; }).join('\n')
+        getAllIdeasFlat().length > 0
+          ? getAllIdeasFlat().map(function(id, i) { return `${i + 1}. ${id}`; }).join('\n')
           : `(Belum ada ide yang ditulis)`,
         ``,
         `--- FASE 3 (ACT): RANCANGAN SOLUSI KREATIF ---`,
@@ -837,7 +858,7 @@
 
       appState = {
         selectedChallenge: 'lab1',
-        ideas: [],
+        ideasByTopic: { lab1: [], lab2: [], lab3: [], lab4: [] },
         exploredLabs: { lab1: false, lab2: false, lab3: false, lab4: false },
         quizCorrect: { q1: false, q2: false, q3: false, q4: false },
         act: { name: ``, className: ``, mission: `bazar`, originality: ``, elaboration: ``, reflection: `` }
@@ -874,7 +895,7 @@
     function restoreFromState(saved) {
       if (!saved || typeof saved !== 'object') return;
       if (saved.selectedChallenge) appState.selectedChallenge = saved.selectedChallenge;
-      if (Array.isArray(saved.ideas)) appState.ideas = saved.ideas;
+      if (saved.ideasByTopic) appState.ideasByTopic = Object.assign({ lab1: [], lab2: [], lab3: [], lab4: [] }, saved.ideasByTopic);
       if (saved.exploredLabs) appState.exploredLabs = Object.assign(appState.exploredLabs, saved.exploredLabs);
       if (saved.quizCorrect) appState.quizCorrect = Object.assign(appState.quizCorrect, saved.quizCorrect);
       if (saved.act) appState.act = Object.assign(appState.act, saved.act);
@@ -972,30 +993,44 @@
 
 
     // =========================================================
-    // 4-TAB LAB FLOW, GATING & FASE 1 CARRYOVER
+    // PER-TOPIC CYCLE FLOW, GATING & FASE 1 CARRYOVER
     // =========================================================
+    function isTopicIdeasDone(labKey) {
+      return getTopicIdeas(labKey).length >= 2;
+    }
+
     function isLabCompleted(labKey) {
       var qMap = { lab1: 'q1', lab2: 'q3', lab3: 'q2', lab4: 'q4' };
+      var ideasOk = isTopicIdeasDone(labKey);
       var explored = Boolean(appState.exploredLabs && appState.exploredLabs[labKey]);
       var quizOk = Boolean(appState.quizCorrect && appState.quizCorrect[qMap[labKey]]);
-      return explored && quizOk;
+      return ideasOk && explored && quizOk;
     }
 
     function getPhaseStatus() {
-      var ideasCount = Array.isArray(appState.ideas) ? appState.ideas.length : 0;
-      var fase1Done = ideasCount >= 3;
+      var activeKey = CHALLENGE_META[appState.selectedChallenge] ? appState.selectedChallenge : 'lab1';
+      var activeIdeasOk = isTopicIdeasDone(activeKey);
       var doneLabs = ['lab1', 'lab2', 'lab3', 'lab4'].filter(isLabCompleted).length;
-      var fase2Done = fase1Done && doneLabs === 4;
-      return { fase1Done: fase1Done, fase2Done: fase2Done, doneLabs: doneLabs };
+      var anyIdeasOk = ['lab1', 'lab2', 'lab3', 'lab4'].some(isTopicIdeasDone);
+      var fase1Done = activeIdeasOk || anyIdeasOk;
+      var fase2Done = doneLabs === 4;
+      return {
+        activeKey: activeKey,
+        activeIdeasOk: activeIdeasOk,
+        activeLabDone: isLabCompleted(activeKey),
+        fase1Done: fase1Done,
+        fase2Done: fase2Done,
+        doneLabs: doneLabs
+      };
     }
 
     function enforcePageGate() {
       var path = window.location.pathname || '/';
       var st = getPhaseStatus();
-      if (path.indexOf('fase-2') !== -1 && !st.fase1Done) {
+      if (path.indexOf('fase-2') !== -1 && !st.activeIdeasOk) {
         window.location.replace('/fase-1');
       } else if (path.indexOf('fase-3') !== -1 && !st.fase2Done) {
-        window.location.replace(st.fase1Done ? '/fase-2' : '/fase-1');
+        window.location.replace(st.activeIdeasOk ? '/fase-2' : '/fase-1');
       }
     }
 
@@ -1004,9 +1039,7 @@
       if (keys.indexOf(labKey) === -1) labKey = 'lab1';
 
       keys.forEach(function(k) {
-        var btn = document.getElementById('tab-btn-' + k);
         var panel = document.getElementById('lab-panel-' + k);
-        if (btn) btn.classList.toggle('is-active', k === labKey);
         if (panel) panel.classList.toggle('is-active', k === labKey);
       });
 
@@ -1018,27 +1051,39 @@
       }
     }
 
-    function goToNextUnfinishedLab(currentKey) {
+    function handleFase2Next() {
+      var st = getPhaseStatus();
+      if (st.fase2Done) {
+        window.location.href = '/fase-3';
+        return;
+      }
+      if (!st.activeLabDone) return;
       var keys = ['lab1', 'lab2', 'lab3', 'lab4'];
-      var next = keys.find(function(k) { return k !== currentKey && !isLabCompleted(k); });
-      if (next) {
-        switchLabTab(next);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        var btn3 = document.getElementById('fase2-next-btn');
-        if (btn3) btn3.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var nextTopic = keys.find(function(k) { return !isLabCompleted(k); });
+      if (nextTopic) {
+        appState.selectedChallenge = nextTopic;
+        persistState();
+        window.location.href = '/fase-1';
       }
     }
 
     function syncLabTabBadges() {
+      var st = getPhaseStatus();
+      var f1Prog = document.getElementById('fase1-topic-progress');
+      if (f1Prog) f1Prog.textContent = `${st.doneLabs} / 4 Materi Tuntas`;
+
       ['lab1', 'lab2', 'lab3', 'lab4'].forEach(function(k) {
-        var btn = document.getElementById('tab-btn-' + k);
-        var badge = document.getElementById('tab-status-' + k);
-        var done = isLabCompleted(k);
-        if (btn) btn.classList.toggle('is-done', done);
-        if (badge) {
-          badge.className = done ? 'badge badge-positive' : 'badge badge-warning';
-          badge.textContent = done ? 'Selesai ✓' : 'Belum';
+        var badge = document.getElementById('card-status-' + k);
+        if (!badge) return;
+        if (isLabCompleted(k)) {
+          badge.className = 'badge badge-positive';
+          badge.textContent = 'Selesai ✓';
+        } else if (isTopicIdeasDone(k)) {
+          badge.className = 'badge badge-sky';
+          badge.textContent = 'Ide Siap';
+        } else {
+          badge.className = 'badge badge-warning';
+          badge.textContent = 'Belum';
         }
       });
     }
@@ -1049,16 +1094,19 @@
         el.classList.add('is-locked');
         el.setAttribute('aria-disabled', 'true');
         el.setAttribute('tabindex', '-1');
+        if (el.tagName === 'BUTTON') el.disabled = true;
       } else {
         el.classList.remove('is-locked');
         el.removeAttribute('aria-disabled');
         el.removeAttribute('tabindex');
+        if (el.tagName === 'BUTTON') el.disabled = false;
       }
     }
 
     function syncPhaseGates(fase1Done, fase2Done) {
-      setElementLock(document.getElementById('nav-fase-2'), !fase1Done);
-      setElementLock(document.getElementById('nav-fase-3'), !fase2Done);
+      var st = getPhaseStatus();
+      setElementLock(document.getElementById('nav-fase-2'), !st.activeIdeasOk);
+      setElementLock(document.getElementById('nav-fase-3'), !st.fase2Done);
 
       var heroBtn2 = document.getElementById('hero-btn-fase2');
       var card2 = document.getElementById('home-card-fase2');
@@ -1068,36 +1116,42 @@
       var status3 = document.getElementById('home-status-fase3');
       var icon3 = document.getElementById('home-icon-fase3');
 
-      setElementLock(heroBtn2, !fase1Done);
-      setElementLock(card2, !fase1Done);
-      setElementLock(card3, !fase2Done);
+      setElementLock(heroBtn2, !st.activeIdeasOk);
+      setElementLock(card2, !st.activeIdeasOk);
+      setElementLock(card3, !st.fase2Done);
 
-      if (fase1Done) {
-        if (heroBtn2) heroBtn2.innerHTML = '<i data-lucide="calculator" aria-hidden="true" style="width:18px;height:18px;"></i> Langsung ke Lab Simulasi';
+      if (st.activeIdeasOk) {
+        if (heroBtn2) heroBtn2.innerHTML = '<i data-lucide="calculator" aria-hidden="true" style="width:18px;height:18px;"></i> Buka Lab Materi Aktif';
         if (status2) { status2.style.color = 'var(--tertiary)'; status2.innerHTML = 'Buka Fase 2 &rarr;'; }
         if (icon2) { icon2.setAttribute('data-lucide', 'compass'); icon2.style.color = 'var(--tertiary)'; }
       }
-      var st = getPhaseStatus();
-      if (fase2Done) {
+      if (st.fase2Done) {
         if (status3) { status3.style.color = 'var(--secondary)'; status3.innerHTML = 'Buka Fase 3 &rarr;'; }
         if (icon3) { icon3.setAttribute('data-lucide', 'pen-tool'); icon3.style.color = 'var(--secondary)'; }
-      } else if (fase1Done && status3) {
-        status3.textContent = `Terkunci — Baru ${st.doneLabs}/4 materi Fase 2 selesai`;
+      } else if (st.activeIdeasOk && status3) {
+        status3.textContent = `Terkunci — Baru ${st.doneLabs}/4 materi tuntas`;
       }
 
       var f1Next = document.getElementById('fase1-next-btn');
       if (f1Next) {
-        setElementLock(f1Next, !fase1Done);
-        f1Next.innerHTML = fase1Done
-          ? 'Buktikan Idemu di Fase 2 &rarr;'
-          : 'Tulis min. 3 ide untuk uji di Fase 2';
+        setElementLock(f1Next, !st.activeIdeasOk);
+        f1Next.innerHTML = st.activeIdeasOk
+          ? 'Pelajari &amp; Uji Idemu di Fase 2 &rarr;'
+          : 'Tulis min. 2 ide untuk masuk ke Lab Fase 2';
       }
+
       var f2Next = document.getElementById('fase2-next-btn');
       if (f2Next) {
-        setElementLock(f2Next, !fase2Done);
-        f2Next.innerHTML = fase2Done
-          ? 'Semua 4 Materi Tuntas! Lanjut ke Fase 3 &rarr;'
-          : `Baru ${st.doneLabs}/4 materi tuntas (coba lab + jawab benar kuisnya)`;
+        if (st.fase2Done) {
+          setElementLock(f2Next, false);
+          f2Next.innerHTML = 'Semua 4 Materi Tuntas! Lanjut ke Fase 3 &rarr;';
+        } else if (st.activeLabDone) {
+          setElementLock(f2Next, false);
+          f2Next.innerHTML = `Materi Selesai (${st.doneLabs}/4)! Tulis Ide Materi Berikutnya &rarr;`;
+        } else {
+          setElementLock(f2Next, true);
+          f2Next.innerHTML = 'Coba lab &amp; jawab benar kuis materi ini dulu';
+        }
       }
 
       if (typeof lucide !== 'undefined' && lucide.createIcons) {
@@ -1111,30 +1165,46 @@
       var hintEl = document.getElementById('carryover-lab-hint');
       if (!listEl || !lblEl) return;
 
+      var path = window.location.pathname || '/';
+      var isFase3 = path.indexOf('fase-3') !== -1;
+
       var chMap = {
-        lab1: { label: 'Pilihan Awal: Untung & Rugi (Boba)', hint: 'Uji ide jualan bobamu di Tab Materi 1 (Untung & Rugi), lalu selesaikan 3 materi lainnya.' },
-        lab2: { label: 'Pilihan Awal: Diskon & Pajak (Sepatu)', hint: 'Uji ide promo sepatumu di Tab Materi 2 (Diskon & Pajak), lalu selesaikan 3 materi lainnya.' },
-        lab3: { label: 'Pilihan Awal: Bruto, Neto, Tara', hint: 'Uji ide kemasanmu di Tab Materi 3 (Bruto, Neto, Tara), lalu selesaikan 3 materi lainnya.' },
-        lab4: { label: 'Pilihan Awal: Bunga Tunggal (Tabungan)', hint: 'Uji ide tabunganmu di Tab Materi 4 (Bunga Tunggal), lalu selesaikan 3 materi lainnya.' }
+        lab1: { label: 'Materi 1: Untung & Rugi (Boba)', hint: 'Pelajari cara hitung Untung-Rugi di bawah lalu buktikan ide jualan bobamu!' },
+        lab2: { label: 'Materi 2: Diskon & Pajak (Sepatu)', hint: 'Pelajari cara hitung Diskon Ganda & PPN di bawah lalu uji ide promomu!' },
+        lab3: { label: 'Materi 3: Bruto, Neto, Tara', hint: 'Pelajari cara hitung Berat Bersih (Neto) di bawah lalu uji ide kemasanmu!' },
+        lab4: { label: 'Materi 4: Bunga Tunggal (Tabungan)', hint: 'Pelajari cara hitung Bunga Tunggal di bawah lalu lihat grafik tabunganmu!' }
       };
 
-      var meta = chMap[appState.selectedChallenge] || chMap.lab1;
-      lblEl.textContent = meta.label;
-      if (hintEl) hintEl.textContent = meta.hint;
-
       listEl.innerHTML = '';
-      if (!Array.isArray(appState.ideas) || appState.ideas.length === 0) {
-        var emptySpan = document.createElement('span');
-        emptySpan.style.fontSize = '0.9rem';
-        emptySpan.textContent = 'Belum ada ide dari Fase 1.';
-        listEl.appendChild(emptySpan);
-      } else {
-        appState.ideas.forEach(function(idea) {
+      if (isFase3) {
+        lblEl.textContent = '4 / 4 Materi Tuntas';
+        if (hintEl) hintEl.textContent = 'Berikut seluruh ide awalmu dari ke-4 materi sebagai bahan merancang proyek akhir:';
+        getAllIdeasFlat().forEach(function(idea) {
           var chip = document.createElement('span');
           chip.className = 'idea-chip';
           chip.style.background = 'var(--surface-container-low)';
           chip.textContent = idea;
           listEl.appendChild(chip);
         });
+      } else {
+        var activeKey = CHALLENGE_META[appState.selectedChallenge] ? appState.selectedChallenge : 'lab1';
+        var meta = chMap[activeKey];
+        lblEl.textContent = meta.label;
+        if (hintEl) hintEl.textContent = meta.hint;
+        var topicIdeas = getTopicIdeas(activeKey);
+        if (topicIdeas.length === 0) {
+          var emptySpan = document.createElement('span');
+          emptySpan.style.fontSize = '0.9rem';
+          emptySpan.textContent = 'Belum ada ide untuk materi ini.';
+          listEl.appendChild(emptySpan);
+        } else {
+          topicIdeas.forEach(function(idea) {
+            var chip = document.createElement('span');
+            chip.className = 'idea-chip';
+            chip.style.background = 'var(--surface-container-low)';
+            chip.textContent = idea;
+            listEl.appendChild(chip);
+          });
+        }
       }
     }

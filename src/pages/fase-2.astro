@@ -10,7 +10,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </span>
       <h2 class="section-title">Tuntaskan 4 Pos Materi <em>Aritmatika Sosial</em></h2>
       <p>
-        Lab dari materi pilihanmu di Fase 1 otomatis terbuka duluan. Pelajari konsep kilatnya, geser <em>slider</em> untuk menguji angka, lalu jawab benar kuis di setiap pos hingga ke-4 materi berstatus <strong>Selesai</strong>!
+        Halaman ini menampilkan materi dan Lab sesuai pilihanmu di Fase 1. Pelajari konsep kilatnya, uji angka di simulator, lalu jawab benar kuisnya untuk menuntaskan materi ini!
       </p>
     </div>
 
@@ -23,41 +23,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p style="font-size:0.92rem; color:var(--on-surface);" id="carryover-lab-hint"></p>
       <div class="chip-list" id="carryover-ideas-list"></div>
     </aside>
-
-    <!-- 4 Tab Navigasi Materi -->
-    <div class="lab-tabs" role="tablist" aria-label="Pilih Materi Lab">
-      <button type="button" class="lab-tab-btn is-active" id="tab-btn-lab1" onclick="switchLabTab('lab1')">
-        <div>
-          <span class="kicker">Materi 1</span>
-          <div style="font-weight:700;">Untung &amp; Rugi</div>
-        </div>
-        <span class="badge badge-warning" id="tab-status-lab1">Belum</span>
-      </button>
-
-      <button type="button" class="lab-tab-btn" id="tab-btn-lab2" onclick="switchLabTab('lab2')">
-        <div>
-          <span class="kicker">Materi 2</span>
-          <div style="font-weight:700;">Diskon &amp; Pajak</div>
-        </div>
-        <span class="badge badge-warning" id="tab-status-lab2">Belum</span>
-      </button>
-
-      <button type="button" class="lab-tab-btn" id="tab-btn-lab3" onclick="switchLabTab('lab3')">
-        <div>
-          <span class="kicker">Materi 3</span>
-          <div style="font-weight:700;">Bruto, Neto, Tara</div>
-        </div>
-        <span class="badge badge-warning" id="tab-status-lab3">Belum</span>
-      </button>
-
-      <button type="button" class="lab-tab-btn" id="tab-btn-lab4" onclick="switchLabTab('lab4')">
-        <div>
-          <span class="kicker">Materi 4</span>
-          <div style="font-weight:700;">Bunga Tunggal</div>
-        </div>
-        <span class="badge badge-warning" id="tab-status-lab4">Belum</span>
-      </button>
-    </div>
 
     <!-- PANEL LAB 1: UNTUNG & RUGI -->
     <div class="lab-panel is-active" id="lab-panel-lab1">
@@ -170,9 +135,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <button type="button" class="btn quiz-opt" onclick="answerQuiz(1, 'c', this)">C. Untung Rp3.000 (12%)</button>
           </div>
           <div id="quiz-fb-1" style="font-size:0.92rem;"></div>
-          <div style="display:flex; justify-content:flex-end;">
-            <button type="button" class="btn btn-soft" onclick="goToNextUnfinishedLab('lab1')">Lanjut ke Materi Berikutnya &rarr;</button>
-          </div>
         </div>
       </article>
     </div>
@@ -273,9 +235,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <button type="button" class="btn quiz-opt" onclick="answerQuiz(3, 'c', this)">C. Rp150.000</button>
           </div>
           <div id="quiz-fb-3" style="font-size:0.92rem;"></div>
-          <div style="display:flex; justify-content:flex-end;">
-            <button type="button" class="btn btn-soft" onclick="goToNextUnfinishedLab('lab2')">Lanjut ke Materi Berikutnya &rarr;</button>
-          </div>
         </div>
       </article>
     </div>
@@ -380,9 +339,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <button type="button" class="btn quiz-opt" onclick="answerQuiz(2, 'c', this)">C. 550 gram</button>
           </div>
           <div id="quiz-fb-2" style="font-size:0.92rem;"></div>
-          <div style="display:flex; justify-content:flex-end;">
-            <button type="button" class="btn btn-soft" onclick="goToNextUnfinishedLab('lab3')">Lanjut ke Materi Berikutnya &rarr;</button>
-          </div>
         </div>
       </article>
     </div>
@@ -474,9 +430,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <button type="button" class="btn quiz-opt" onclick="answerQuiz(4, 'c', this)">C. Rp15.000</button>
           </div>
           <div id="quiz-fb-4" style="font-size:0.92rem;"></div>
-          <div style="display:flex; justify-content:flex-end;">
-            <button type="button" class="btn btn-soft" onclick="goToNextUnfinishedLab('lab4')">Cek Materi Lain yang Belum &rarr;</button>
-          </div>
         </div>
       </article>
     </div>
@@ -484,6 +437,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-md); flex-wrap:wrap;">
     <a href="/fase-1" class="btn btn-soft">&larr; Kembali ke Fase 1</a>
-    <a href="/fase-3" id="fase2-next-btn" class="btn btn-primary is-locked" aria-disabled="true" tabindex="-1">Tuntaskan 4 materi (lab + kuis) untuk ke Fase 3</a>
+    <button type="button" id="fase2-next-btn" class="btn btn-primary is-locked" disabled onclick="handleFase2Next()">Coba lab &amp; jawab benar kuis materi ini dulu</button>
   </div>
 </BaseLayout>
