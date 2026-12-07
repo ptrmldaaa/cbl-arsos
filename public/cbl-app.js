@@ -1,4 +1,4 @@
-    // =========================================================
+// =========================================================
     // STATE MANAGEMENT & INITIALIZATION
     // =========================================================
     var appState = {
@@ -17,6 +17,7 @@
     };
 
     var l4ChartInstance = null;
+    var isBootstrapping = false;
 
     var CHALLENGE_META = {
       boba: {
@@ -82,6 +83,7 @@
     }
 
     async function persistState() {
+      if (isBootstrapping) return;
       try {
         localStorage.setItem('cbl_aritmatika_state', JSON.stringify(appState));
       } catch (e) {
@@ -240,6 +242,7 @@
     // FASE 2: LAB 1 (UNTUNG & RUGI)
     // =========================================================
     function markLabExplored(labKey) {
+      if (isBootstrapping) return;
       if (!appState.exploredLabs[labKey]) {
         appState.exploredLabs[labKey] = true;
         updateProgressAndRubric();
@@ -918,14 +921,9 @@
         reveals.forEach(function(el) { el.classList.add('is-visible'); });
       }
 
-      // Initialize all interactive labs cleanly
-      updateLab1();
-      updateLab2();
-      updateLab3();
-      updateLab4();
-      updateActHelper();
+      isBootstrapping = true;
 
-      // Load saved state via localStorage
+      // 1. Load saved state from localStorage FIRST before any lab init
       try {
         var rawSaved = localStorage.getItem('cbl_aritmatika_state');
         if (rawSaved) {
@@ -936,10 +934,21 @@
         // Ignore load errors
       }
 
+      // 2. Check page gate immediately
       enforcePageGate();
+
+      // 3. Initialize all interactive labs cleanly
+      updateLab1();
+      updateLab2();
+      updateLab3();
+      updateLab4();
+      updateActHelper();
+
       renderIdeas();
       renderFase1Carryover();
       updateProgressAndRubric();
+
+      isBootstrapping = false;
     });
 
 
