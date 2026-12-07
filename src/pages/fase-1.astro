@@ -101,6 +101,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-md); flex-wrap:wrap;">
     <a href="/" class="btn btn-soft">&larr; Kembali ke Home</a>
-    <a href="/fase-2" class="btn btn-primary">Lanjut ke Fase 2: Investigate &rarr;</a>
+    <a href="/fase-2" id="fase1-next-btn" class="btn btn-primary is-locked" aria-disabled="true" tabindex="-1">Tulis min. 3 ide untuk lanjut ke Fase 2</a>
   </div>
 </BaseLayout>

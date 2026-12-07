@@ -2,6 +2,15 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="Fase 3: Act — LKPD Proyek Kreatif" activePage="fase-3">
+  <aside class="carryover-box" id="carryover-fase1-box">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+      <span class="kicker" style="color:var(--secondary);">Ide Awalmu dari Fase 1 (Bahan Rancangan Solusi)</span>
+      <span class="badge" id="carryover-challenge-label">Misi: Bisnis Boba</span>
+    </div>
+    <p style="font-size:0.92rem; color:var(--on-surface);" id="carryover-lab-hint"></p>
+    <div class="chip-list" id="carryover-ideas-list"></div>
+  </aside>
+
     <section id="fase-act" class="phase-section reveal">
       <div class="phase-header">
         <span class="kicker">

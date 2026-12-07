@@ -652,6 +652,28 @@ const { title = "Misi Aritmatika Sosial Kelas 7 — Belajar Seru Model CBL", act
       background: var(--primary);
       color: var(--on-primary);
     }
+    .is-locked {
+      opacity: 0.55;
+      filter: grayscale(0.35);
+      cursor: not-allowed !important;
+      transform: none !important;
+    }
+    .is-locked:hover {
+      transform: none !important;
+      box-shadow: none;
+    }
+    .btn.is-locked,
+    .nav-pill.is-locked {
+      pointer-events: none;
+      box-shadow: none;
+    }
+    .carryover-box {
+      background: var(--secondary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
   </style>
 </head>
 <body>
@@ -663,9 +685,9 @@ const { title = "Misi Aritmatika Sosial Kelas 7 — Belajar Seru Model CBL", act
       </a>
       <nav class="nav-pills" aria-label="Navigasi Halaman CBL">
         <a href="/" class={`nav-pill ${activePage === "home" ? "is-active" : ""}`}>Home</a>
-        <a href="/fase-1" class={`nav-pill ${activePage === "fase-1" ? "is-active" : ""}`}>1. Engage</a>
-        <a href="/fase-2" class={`nav-pill ${activePage === "fase-2" ? "is-active" : ""}`}>2. Investigate</a>
-        <a href="/fase-3" class={`nav-pill ${activePage === "fase-3" ? "is-active" : ""}`}>3. Act</a>
+        <a href="/fase-1" id="nav-fase-1" class={`nav-pill ${activePage === "fase-1" ? "is-active" : ""}`}>1. Engage</a>
+        <a href="/fase-2" id="nav-fase-2" class={`nav-pill is-locked ${activePage === "fase-2" ? "is-active" : ""}`} aria-disabled="true" tabindex="-1">2. Investigate</a>
+        <a href="/fase-3" id="nav-fase-3" class={`nav-pill is-locked ${activePage === "fase-3" ? "is-active" : ""}`} aria-disabled="true" tabindex="-1">3. Act</a>
       </nav>
     </div>
 

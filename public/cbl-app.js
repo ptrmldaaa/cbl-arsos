@@ -93,7 +93,7 @@
       var fluencyDone = appState.ideas.length >= 3;
       var labsCount = Object.values(appState.exploredLabs).filter(Boolean).length;
       var quizCount = Object.values(appState.quizCorrect).filter(Boolean).length;
-      var flexDone = labsCount >= 2 || quizCount >= 1;
+      var flexDone = labsCount >= 2 && quizCount >= 2;
       var origDone = (appState.act.originality || '').trim().length >= 15;
       var elabDone = (appState.act.elaboration || '').trim().length >= 20 && (appState.act.reflection || '').trim().length >= 10;
 
@@ -119,6 +119,7 @@
       setRubricBadge('rubric-flexibility', flexDone);
       setRubricBadge('rubric-originality', origDone);
       setRubricBadge('rubric-elaboration', elabDone);
+      syncPhaseGates(fluencyDone, fluencyDone && flexDone);
     }
 
     function setRubricBadge(id, isDone) {
@@ -935,7 +936,136 @@
         // Ignore load errors
       }
 
+      enforcePageGate();
       renderIdeas();
+      renderFase1Carryover();
       updateProgressAndRubric();
     });
 
+
+    // =========================================================
+    // PHASE GATING, NAV LOCK & FASE 1 CARRYOVER
+    // =========================================================
+    function getPhaseStatus() {
+      var ideasCount = Array.isArray(appState.ideas) ? appState.ideas.length : 0;
+      var labsCount = Object.values(appState.exploredLabs || {}).filter(Boolean).length;
+      var quizCount = Object.values(appState.quizCorrect || {}).filter(Boolean).length;
+      var fase1Done = ideasCount >= 3;
+      var fase2Done = fase1Done && labsCount >= 2 && quizCount >= 2;
+      return { fase1Done: fase1Done, fase2Done: fase2Done };
+    }
+
+    function enforcePageGate() {
+      var path = window.location.pathname || '/';
+      var st = getPhaseStatus();
+      if (path.indexOf('fase-2') !== -1 && !st.fase1Done) {
+        window.location.replace('/fase-1');
+      } else if (path.indexOf('fase-3') !== -1 && !st.fase2Done) {
+        window.location.replace(st.fase1Done ? '/fase-2' : '/fase-1');
+      }
+    }
+
+    function setElementLock(el, locked) {
+      if (!el) return;
+      if (locked) {
+        el.classList.add('is-locked');
+        el.setAttribute('aria-disabled', 'true');
+        el.setAttribute('tabindex', '-1');
+      } else {
+        el.classList.remove('is-locked');
+        el.removeAttribute('aria-disabled');
+        el.removeAttribute('tabindex');
+      }
+    }
+
+    function syncPhaseGates(fase1Done, fase2Done) {
+      setElementLock(document.getElementById('nav-fase-2'), !fase1Done);
+      setElementLock(document.getElementById('nav-fase-3'), !fase2Done);
+
+      // Home page controls
+      var heroBtn2 = document.getElementById('hero-btn-fase2');
+      var card2 = document.getElementById('home-card-fase2');
+      var status2 = document.getElementById('home-status-fase2');
+      var icon2 = document.getElementById('home-icon-fase2');
+      var card3 = document.getElementById('home-card-fase3');
+      var status3 = document.getElementById('home-status-fase3');
+      var icon3 = document.getElementById('home-icon-fase3');
+
+      setElementLock(heroBtn2, !fase1Done);
+      setElementLock(card2, !fase1Done);
+      setElementLock(card3, !fase2Done);
+
+      if (fase1Done) {
+        if (heroBtn2) heroBtn2.innerHTML = '<i data-lucide="calculator" aria-hidden="true" style="width:18px;height:18px;"></i> Langsung ke Lab Simulasi';
+        if (status2) { status2.style.color = 'var(--tertiary)'; status2.innerHTML = 'Buka Fase 2 &rarr;'; }
+        if (icon2) { icon2.setAttribute('data-lucide', 'compass'); icon2.style.color = 'var(--tertiary)'; }
+      }
+      if (fase2Done) {
+        if (status3) { status3.style.color = 'var(--secondary)'; status3.innerHTML = 'Buka Fase 3 &rarr;'; }
+        if (icon3) { icon3.setAttribute('data-lucide', 'pen-tool'); icon3.style.color = 'var(--secondary)'; }
+      } else if (fase1Done && status3) {
+        status3.textContent = 'Terkunci — Selesaikan Fase 2 (min. 2 lab & 2 kuis) dulu';
+      }
+
+      // Fase 1 & 2 bottom next buttons
+      var f1Next = document.getElementById('fase1-next-btn');
+      if (f1Next) {
+        setElementLock(f1Next, !fase1Done);
+        f1Next.innerHTML = fase1Done
+          ? 'Lanjut ke Fase 2: Investigate &rarr;'
+          : 'Tulis min. 3 ide untuk lanjut ke Fase 2';
+      }
+      var f2Next = document.getElementById('fase2-next-btn');
+      if (f2Next) {
+        setElementLock(f2Next, !fase2Done);
+        f2Next.innerHTML = fase2Done
+          ? 'Lanjut ke Fase 3: Act &rarr;'
+          : 'Coba min. 2 lab &amp; jawab benar 2 kuis untuk ke Fase 3';
+      }
+
+      if (typeof lucide !== 'undefined' && lucide.createIcons) {
+        lucide.createIcons();
+      }
+    }
+
+    function renderFase1Carryover() {
+      var listEl = document.getElementById('carryover-ideas-list');
+      var lblEl = document.getElementById('carryover-challenge-label');
+      var hintEl = document.getElementById('carryover-lab-hint');
+      if (!listEl || !lblEl) return;
+
+      var chMap = {
+        boba: {
+          label: 'Misi: Bisnis Boba "BobaCeria"',
+          hint: 'Fokus ujimu di Lab 1 (Untung-Rugi) & Lab 3 (Bruto-Neto-Tara), lalu rancang promo bazar di Fase 3.'
+        },
+        sepatu: {
+          label: 'Misi: Duel Promo Sepatu Olahraga',
+          hint: 'Fokus ujimu di Lab 2 (Diskon & Pajak PPN) untuk membandingkan promo paling hemat.'
+        },
+        tabungan: {
+          label: 'Misi: Uang Kas & Tabungan Berbunga',
+          hint: 'Fokus ujimu di Lab 4 (Bunga Tunggal) untuk melihat pertumbuhan tabungan tiap bulan.'
+        }
+      };
+
+      var meta = chMap[appState.selectedChallenge] || chMap.boba;
+      lblEl.textContent = meta.label;
+      if (hintEl) hintEl.textContent = meta.hint;
+
+      listEl.innerHTML = '';
+      if (!Array.isArray(appState.ideas) || appState.ideas.length === 0) {
+        var emptySpan = document.createElement('span');
+        emptySpan.style.fontSize = '0.9rem';
+        emptySpan.textContent = 'Belum ada ide dari Fase 1.';
+        listEl.appendChild(emptySpan);
+      } else {
+        appState.ideas.forEach(function(idea) {
+          var chip = document.createElement('span');
+          chip.className = 'idea-chip';
+          chip.style.background = 'var(--surface-container-low)';
+          chip.textContent = idea;
+          listEl.appendChild(chip);
+        });
+      }
+    }

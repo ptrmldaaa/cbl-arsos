@@ -2,6 +2,15 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="Fase 2: Investigate — Lab Simulasi Aritmatika Sosial" activePage="fase-2">
+  <aside class="carryover-box" id="carryover-fase1-box">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+      <span class="kicker" style="color:var(--secondary);">Bekal Ide Awalmu dari Fase 1</span>
+      <span class="badge" id="carryover-challenge-label">Misi: Bisnis Boba</span>
+    </div>
+    <p style="font-size:0.92rem; color:var(--on-surface);" id="carryover-lab-hint"></p>
+    <div class="chip-list" id="carryover-ideas-list"></div>
+  </aside>
+
     <section id="fase-investigate" class="phase-section reveal">
       <div class="phase-header">
         <span class="kicker">
@@ -390,6 +399,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-md); flex-wrap:wrap;">
     <a href="/fase-1" class="btn btn-soft">&larr; Kembali ke Fase 1</a>
-    <a href="/fase-3" class="btn btn-primary">Lanjut ke Fase 3: Act &rarr;</a>
+    <a href="/fase-3" id="fase2-next-btn" class="btn btn-primary is-locked" aria-disabled="true" tabindex="-1">Coba min. 2 lab &amp; jawab benar 2 kuis untuk ke Fase 3</a>
   </div>
 </BaseLayout>
