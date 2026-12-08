@@ -22,42 +22,38 @@
     var CHALLENGE_META = {
       lab1: {
         title: `Fokus Materi 1: Untung & Rugi (Bisnis Boba "BobaCeria")`,
-        prompt: `Sebelum membuka Lab 1 di Fase 2, tulis minimal 2 ide awalmu tentang harga jual, target untung, atau strategi jualan boba!`,
+        problem: `Modal bahan Rp240.000 untuk 40 cup. Gimana cara menentukan harga jual biar untung minimal 25% tapi tetap ramah uang saku teman?`,
+        prompt: `Tulis minimal 2 ide awalmu untuk memecahkan masalah di atas sebelum masuk ke Lab 1!`,
         bridge: `Setelah mengumpulkan 2 ide, kamu akan langsung masuk ke <strong>Lab 1 (Untung & Rugi)</strong> untuk mempelajari cara hitungnya dan membuktikan idemu!`,
         starters: [
-          `Jual Rp8.000 per cup biar dapet untung pas Rp2.000 per gelas`,
-          `Kasih diskon Rp1.000 kalau teman bawa tumbler sendiri biar hemat modal gelas`,
-          `Buat paket hemat 2 cup Rp15.000 supaya pembeli lebih tertarik`
+          `Hitung modal 1 cup dulu, lalu tentukan harga jual atau paket hemat yang menarik pembeli`
         ]
       },
       lab2: {
         title: `Fokus Materi 2: Diskon & Pajak (Duel Promo Sepatu)`,
-        prompt: `Kira-kira trik apa aja yang bisa dipakai biar tahu toko mana yang paling murah tanpa ketipu tulisan diskon gede?`,
+        problem: `Harga sepatu Rp300.000. Toko A kasih diskon ganda 30% + 10%. Toko B kasih diskon 38%, tapi kena pajak PPN 11%. Mana yang paling hemat?`,
+        prompt: `Tulis minimal 2 ide awalmu tentang cara mengecek atau membandingkan promo toko di atas!`,
         bridge: `Setelah mengumpulkan 2 ide, kamu akan langsung masuk ke <strong>Lab 2 (Diskon & Pajak PPN)</strong> untuk menguji trik hitunganmu!`,
         starters: [
-          `Hitung harga setelah diskon pertama dulu, baru potong diskon kedua`,
-          `Jangan lupa tambahin PPN 11% ke harga akhir Toko B`,
-          `Bandingkan persentase potongan aslinya (30% + 10% ternyata bukan 40%)`
+          `Hitung harga setelah diskon pertama dulu, baru lanjutkan ke diskon kedua atau pajak`
         ]
       },
       lab3: {
         title: `Fokus Materi 3: Bruto, Neto, Tara (Kemasan Camilan)`,
-        prompt: `Bagaimana caramu memastikan isi bersih barang yang dibeli benar-benar sepadan dengan harganya?`,
+        problem: `Membeli bubuk boba atau snack kemasan 1.050 g seharga Rp85.000, ternyata berat bungkusnya 50 g. Berapa isi bersih yang benar-benar kita bayar?`,
+        prompt: `Tulis minimal 2 ide awalmu tentang cara mengecek isi bersih dan menilai apakah harganya sepadan!`,
         bridge: `Setelah mengumpulkan 2 ide, kamu akan langsung masuk ke <strong>Lab 3 (Bruto, Neto, Tara)</strong> untuk menimbang proporsi isi bersihnya!`,
         starters: [
-          `Kurangi berat kotor dengan berat bungkus untuk mencari isi bersih (neto)`,
-          `Bandingkan harga per 100 gram isi bersih antar merek kemasan`,
-          `Pilih kemasan besar jika persentase tara (bungkusnya) jauh lebih kecil`
+          `Kurangi berat kotor dengan berat bungkus untuk mencari berat isi bersihnya`
         ]
       },
       lab4: {
         title: `Fokus Materi 4: Bunga Tunggal (Tabungan Koperasi)`,
-        prompt: `Bagaimana ide terbaikmu mengelola uang kas Rp1.000.000 selama 8 bulan supaya aman sekaligus bertambah?`,
+        problem: `Uang kas kelas Rp1.000.000 mau disimpan 8 bulan di koperasi dengan bunga tunggal 6% per tahun. Berapa tambahannya dibanding celengan biasa?`,
+        prompt: `Tulis minimal 2 ide awalmu tentang cara mengelola uang kas atau menghitung perkiraan bunganya!`,
         bridge: `Setelah mengumpulkan 2 ide, kamu akan langsung masuk ke <strong>Lab 4 (Bunga Tunggal)</strong> untuk melihat grafik pertumbuhannya!`,
         starters: [
-          `Simpan Rp800.000 di koperasi berbunga dan sisanya Rp200.000 buat dana darurat`,
-          `Hitung dulu bunga per bulan (6% dibagi 12 bulan = 0,5% sebulan)`,
-          `Bandingkan total tabungan koperasi dengan celengan biasa selama 8 bulan`
+          `Hitung dulu bunga untuk 1 tahun, lalu sesuaikan dengan lama bulan menabung`
         ]
       }
     };
@@ -184,9 +180,11 @@
       });
 
       var t = document.getElementById('active-challenge-title');
+      var prob = document.getElementById('active-challenge-problem');
       var p = document.getElementById('active-challenge-prompt');
       var b = document.getElementById('fase1-bridge-text');
       if (t) t.textContent = CHALLENGE_META[key].title;
+      if (prob && CHALLENGE_META[key].problem) prob.innerHTML = `<strong>Masalah:</strong> ${CHALLENGE_META[key].problem}`;
       if (p) p.textContent = CHALLENGE_META[key].prompt;
       if (b && CHALLENGE_META[key].bridge) b.innerHTML = CHALLENGE_META[key].bridge;
 
@@ -257,18 +255,12 @@
     }
 
     function addStarterIdea() {
-      var topicIdeas = getTopicIdeas(appState.selectedChallenge);
       var starters = CHALLENGE_META[appState.selectedChallenge].starters;
-      var next = starters.find(function(s) { return topicIdeas.indexOf(s) === -1; });
+      var contoh = starters[0] || '';
       var fb = document.getElementById('idea-feedback');
-      if (!next) {
-        if (fb) fb.textContent = `Semua contoh pancingan materi ini sudah masuk!`;
-        return;
+      if (fb) {
+        fb.innerHTML = `<strong>Contoh pancingan:</strong> "${contoh}" &mdash; coba ketik ide versimu sendiri di kolom atas!`;
       }
-      topicIdeas.push(next);
-      if (fb) fb.textContent = `Ide pemantik masuk!`;
-      renderIdeas();
-      persistState();
     }
 
     function removeIdea(idx) {
@@ -705,8 +697,85 @@
     }
 
     // =========================================================
-    // FASE 2: QUIZ INTERAKTIF
+    // FASE 2: UJI IDE BERTAHAP & QUIZ INTERAKTIF
     // =========================================================
+    var ideaTestAttempts = { lab1: 0, lab2: 0, lab3: 0, lab4: 0 };
+    var quizAttempts = { 1: 0, 2: 0, 3: 0, 4: 0 };
+
+    function revealMethods(labKey) {
+      var el = document.getElementById('methods-' + labKey);
+      if (el) el.style.display = 'grid';
+    }
+
+    function testFase1Idea(labKey) {
+      var fb = document.getElementById('idea-test-fb-' + labKey);
+      if (!fb) return;
+
+      ideaTestAttempts[labKey] = (ideaTestAttempts[labKey] || 0) + 1;
+      var attempt = ideaTestAttempts[labKey];
+      markLabExplored(labKey);
+
+      if (labKey === 'lab1') {
+        var jual = Number((document.getElementById('l1-jual-num') || {}).value) || 0;
+        var modal = Number((document.getElementById('l1-modal-num') || {}).value) || 6000;
+        var pct = ((jual - modal) / modal) * 100;
+        if (pct >= 25) {
+          fb.style.color = 'var(--positive)';
+          fb.innerHTML = '<strong>Tepat!</strong> Dengan harga jual ' + formatRp(jual) + '/cup, untungmu ' + formatPct(pct) + ' (sudah mencapai target minimal 25%).';
+          revealMethods('lab1');
+        } else if (attempt === 1) {
+          fb.style.color = 'var(--warning)';
+          fb.textContent = 'Belum pas! Untungmu baru ' + formatPct(pct) + ' (target minimal 25%). Coba atur ulang harga jual di slider Lab 1 lalu uji lagi!';
+        } else {
+          fb.style.color = 'var(--error)';
+          fb.innerHTML = '<strong>Masih kurang tepat di percobaan ke-2.</strong> Untuk modal ' + formatRp(modal) + '/cup, untung 25% adalah ' + formatRp(modal * 0.25) + ', jadi harga jual minimal harus <strong>' + formatRp(modal * 1.25) + '/cup</strong>. Lihat Cara 1 &amp; 2 di atas!';
+          revealMethods('lab1');
+        }
+      } else if (labKey === 'lab2') {
+        var pred = (document.getElementById('test-l2-choice') || {}).value;
+        if (pred === 'A') {
+          fb.style.color = 'var(--positive)';
+          fb.innerHTML = '<strong>Benar!</strong> Toko A (diskon ganda 30% + 10% = Rp189.000) lebih hemat Rp17.460 dibanding Toko B (Rp206.460 setelah PPN 11%).';
+          revealMethods('lab2');
+        } else if (attempt === 1) {
+          fb.style.color = 'var(--warning)';
+          fb.textContent = 'Kurang tepat! Ingat, diskon ganda dihitung bertahap dan Toko B kena PPN 11% di kasir. Coba cek kalkulator Lab 2 lalu uji lagi!';
+        } else {
+          fb.style.color = 'var(--error)';
+          fb.innerHTML = '<strong>Masih kurang tepat di percobaan ke-2.</strong> Yang benar adalah <strong>Toko A (Rp189.000)</strong> lebih hemat daripada Toko B (Rp206.460). Pelajari langkahnya di Cara 1 &amp; 2 di atas!';
+          revealMethods('lab2');
+        }
+      } else if (labKey === 'lab3') {
+        var netoGuess = Number((document.getElementById('test-l3-neto') || {}).value) || 0;
+        if (netoGuess === 1000) {
+          fb.style.color = 'var(--positive)';
+          fb.innerHTML = '<strong>Tepat sekali!</strong> Isi bersihnya (Neto) adalah 1.000 gram (1.050 g bruto &minus; 50 g tara).';
+          revealMethods('lab3');
+        } else if (attempt === 1) {
+          fb.style.color = 'var(--warning)';
+          fb.textContent = 'Belum pas! Ingat rumus Bruto = Neto + Tara (Bruto 1.050 g, Tara 50 g). Coba hitung atau geser slider Lab 3 lalu uji lagi!';
+        } else {
+          fb.style.color = 'var(--error)';
+          fb.innerHTML = '<strong>Masih kurang tepat di percobaan ke-2.</strong> Jawaban yang benar adalah <strong>1.000 gram</strong> (1.050 &minus; 50). Lihat Cara 1 &amp; 2 di atas!';
+          revealMethods('lab3');
+        }
+      } else if (labKey === 'lab4') {
+        var bungaGuess = Number((document.getElementById('test-l4-bunga') || {}).value) || 0;
+        if (bungaGuess === 40000) {
+          fb.style.color = 'var(--positive)';
+          fb.innerHTML = '<strong>Tepat sekali!</strong> Tambahan bunganya selama 8 bulan adalah Rp40.000.';
+          revealMethods('lab4');
+        } else if (attempt === 1) {
+          fb.style.color = 'var(--warning)';
+          fb.textContent = 'Belum pas! Hitung dulu bunga 1 tahun (6% dari Rp1.000.000), lalu kalikan 8/12 bulan. Coba lagi!';
+        } else {
+          fb.style.color = 'var(--error)';
+          fb.innerHTML = '<strong>Masih kurang tepat di percobaan ke-2.</strong> Yang benar adalah <strong>Rp40.000</strong> (Rp1.000.000 &times; 6% &times; 8/12). Lihat Cara 1 &amp; 2 di atas!';
+          revealMethods('lab4');
+        }
+      }
+    }
+
     function answerQuiz(qNum, choice, btn) {
       var data = QUIZ_DATA[qNum];
       var fb = document.getElementById(`quiz-fb-${qNum}`);
@@ -724,9 +793,14 @@
         fb.textContent = data.ok;
         appState.quizCorrect[`q${qNum}`] = true;
       } else {
+        quizAttempts[qNum] = (quizAttempts[qNum] || 0) + 1;
         btn.classList.add('is-wrong');
         fb.style.color = 'var(--error)';
-        fb.textContent = `Belum pas nih — petunjuk: ${data.hint}`;
+        if (quizAttempts[qNum] === 1) {
+          fb.textContent = `Belum pas nih — petunjuk: ${data.hint}`;
+        } else {
+          fb.textContent = `Belum tepat di percobaan ke-2. Jawaban yang benar adalah opsi ${data.correct.toUpperCase()}: ${data.ok}`;
+        }
       }
       updateProgressAndRubric();
       persistState();

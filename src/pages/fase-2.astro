@@ -38,7 +38,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <span class="kicker">Lab 1 — Untung, Rugi, &amp; Persentase</span>
             <h3 class="card-title">Simulator Jualan Boba &amp; Jajanan Kantin</h3>
           </div>
-          <span class="badge badge-positive" id="lab1-status-badge">UNTUNG!</span>
+          <span class="badge badge-positive" id="lab1-status-badge" style="display:none;">UNTUNG!</span>
         </div>
 
         <div class="asymmetric-grid">
@@ -54,8 +54,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="field-group">
               <label for="l1-jual-num">Harga Jual ke Pembeli per Cup (Rp)</label>
               <div style="display:grid; grid-template-columns: minmax(0,1fr) 130px; gap:var(--space-sm); align-items:center;">
-                <input type="range" id="l1-jual-slider" min="2000" max="25000" step="500" value="8500" oninput="syncL1JualSlider(this.value)">
-                <input type="number" id="l1-jual-num" min="500" max="100000" step="500" value="8500" oninput="syncL1JualNum(this.value)">
+                <input type="range" id="l1-jual-slider" min="2000" max="25000" step="500" value="6000" oninput="syncL1JualSlider(this.value)">
+                <input type="number" id="l1-jual-num" min="500" max="100000" step="500" value="6000" oninput="syncL1JualNum(this.value)">
               </div>
             </div>
 
@@ -67,7 +67,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               </div>
             </div>
 
-            <div class="kpi-grid">
+            <div class="kpi-grid" id="result-kpi-lab1" style="display:none;">
               <div class="kpi-pill">
                 <span class="kicker">Total Modal</span>
                 <span class="kpi-value tabular" id="l1-out-modal">Rp240.000</span>
@@ -88,7 +88,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </div>
 
           <div style="display: grid; gap: var(--space-md);">
-            <div class="svg-box">
+            <div class="svg-box" id="result-visual-lab1" style="display:none;">
               <svg viewBox="0 0 320 155" width="100%" height="150" aria-label="Grafik perbandingan modal dan pemasukan">
                 <text x="16" y="24" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface-variant)">PERBANDINGAN MODAL VS UANG MASUK</text>
                 <!-- Bar Modal -->
@@ -106,7 +106,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               </svg>
             </div>
 
-            <div class="methods-grid">
+            <div class="methods-grid" id="methods-lab1" style="display:none;">
               <div class="method-box">
                 <span class="kicker" style="color:var(--primary);">Cara 1: Cari Selisih Dulu</span>
                 <p style="font-size:0.92rem;" id="l1-method1">
@@ -123,6 +123,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               </div>
             </div>
           </div>
+        </div>
+      </article>
+      <article class="card card-grape">
+        <div style="display:grid; gap:var(--space-sm);">
+          <span class="kicker">Uji Ide Fase 1-mu (Untung Minimal 25%)</span>
+          <p>Atur <strong>Harga Jual per Cup</strong> di simulator atas sesuai ide Fase 1-mu, lalu klik tombol di bawah untuk menguji apakah idemu sudah tepat!</p>
+          <div>
+            <button type="button" class="btn btn-primary" onclick="testFase1Idea('lab1')">Uji Ideku Sekarang</button>
+          </div>
+          <div id="idea-test-fb-lab1" style="font-size:0.94rem;"></div>
         </div>
       </article>
       <article class="card card-sky">
@@ -153,7 +163,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <span class="kicker">Lab 2 — Diskon (Rabat) &amp; Pajak (PPN)</span>
             <h3 class="card-title">Duel Promo Toko Sepatu: Diskon Ganda vs Diskon + Pajak</h3>
           </div>
-          <span class="badge badge-sky" id="lab2-winner-badge">Toko A Lebih Hemat!</span>
+          <span class="badge badge-sky" id="lab2-winner-badge" style="display:none;">Toko A Lebih Hemat!</span>
         </div>
 
         <p style="color:var(--on-surface-variant); margin-bottom:var(--space-md);">
@@ -195,7 +205,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
 
         <div class="asymmetric-grid">
-          <div class="kpi-grid">
+          <div class="kpi-grid" id="result-kpi-lab2" style="display:none;">
             <div class="kpi-pill">
               <span class="kicker" style="color:var(--primary);">Bayar di Toko A</span>
               <span class="kpi-value is-pink tabular" id="l2-out-a">Rp189.000</span>
@@ -213,7 +223,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             </div>
           </div>
 
-          <div class="methods-grid">
+          <div class="methods-grid" id="methods-lab2" style="display:none;">
             <div class="method-box">
               <span class="kicker" style="color:var(--primary);">Cara 1: Hitung Bertahap</span>
               <p style="font-size:0.9rem;" id="l2-m1"></p>
@@ -223,6 +233,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               <p style="font-size:0.9rem;" id="l2-m2"></p>
             </div>
           </div>
+        </div>
+      </article>
+      <article class="card card-grape">
+        <div style="display:grid; gap:var(--space-sm);">
+          <span class="kicker">Uji Ide Fase 1-mu (Duel Promo Sepatu)</span>
+          <div class="field-group">
+            <label for="test-l2-choice">Menurut ide &amp; hitunganmu, toko mana yang paling hemat?</label>
+            <select id="test-l2-choice">
+              <option value="A">Toko A (Diskon ganda 30% + 10%)</option>
+              <option value="B">Toko B (Diskon 38% + PPN 11%)</option>
+            </select>
+          </div>
+          <div>
+            <button type="button" class="btn btn-primary" onclick="testFase1Idea('lab2')">Uji Ideku Sekarang</button>
+          </div>
+          <div id="idea-test-fb-lab2" style="font-size:0.94rem;"></div>
         </div>
       </article>
       <article class="card card-sky">
@@ -283,7 +309,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               <input type="number" id="l3-harga" min="1000" max="1000000" step="1000" value="85000" oninput="updateLab3()">
             </div>
 
-            <div class="kpi-grid">
+            <div class="kpi-grid" id="result-kpi-lab3" style="display:none;">
               <div class="kpi-pill">
                 <span class="kicker">Neto (Isi Bersih)</span>
                 <span class="kpi-value is-positive tabular" id="l3-out-neto">1.000 g</span>
@@ -300,7 +326,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </div>
 
           <div style="display: grid; gap: var(--space-md);">
-            <div class="svg-box">
+            <div class="svg-box" id="result-visual-lab3" style="display:none;">
               <svg viewBox="0 0 320 165" width="100%" height="160" aria-label="Ilustrasi proporsi neto dan tara dalam kemasan">
                 <text x="16" y="22" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface-variant)">ANATOMI KEMASAN (BRUTO = NETO + TARA)</text>
                 <!-- Kotak Kemasan (Tara) -->
@@ -316,7 +342,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               </svg>
             </div>
 
-            <div class="methods-grid">
+            <div class="methods-grid" id="methods-lab3" style="display:none;">
               <div class="method-box">
                 <span class="kicker" style="color:var(--primary);">Cara 1: Kurangi Langsung</span>
                 <p style="font-size:0.9rem;" id="l3-m1"></p>
@@ -327,6 +353,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               </div>
             </div>
           </div>
+        </div>
+      </article>
+      <article class="card card-grape">
+        <div style="display:grid; gap:var(--space-sm);">
+          <span class="kicker">Uji Ide Fase 1-mu (Bruto 1.050 g, Tara 50 g)</span>
+          <div class="field-group">
+            <label for="test-l3-neto">Berapa gram isi bersih (Neto) kemasan tersebut menurutmu?</label>
+            <input type="number" id="test-l3-neto" placeholder="Masukkan angka dalam gram">
+          </div>
+          <div>
+            <button type="button" class="btn btn-primary" onclick="testFase1Idea('lab3')">Uji Ideku Sekarang</button>
+          </div>
+          <div id="idea-test-fb-lab3" style="font-size:0.94rem;"></div>
         </div>
       </article>
       <article class="card card-sky">
@@ -386,7 +425,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               </div>
             </div>
 
-            <div class="kpi-grid">
+            <div class="kpi-grid" id="result-kpi-lab4" style="display:none;">
               <div class="kpi-pill">
                 <span class="kicker">Tambahan Bunga</span>
                 <span class="kpi-value is-positive tabular" id="l4-out-interest">+Rp40.000</span>
@@ -397,7 +436,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               </div>
             </div>
 
-            <div class="methods-grid">
+            <div class="methods-grid" id="methods-lab4" style="display:none;">
               <div class="method-box">
                 <span class="kicker" style="color:var(--primary);">Cara 1: Hitung per Bulan</span>
                 <p style="font-size:0.9rem;" id="l4-m1"></p>
@@ -409,7 +448,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             </div>
           </div>
 
-          <div style="display: grid; gap: var(--space-sm);">
+          <div id="result-visual-lab4" style="display:none; gap: var(--space-sm);">
             <span class="kicker">Pertumbuhan Uangmu Tiap Bulan</span>
             <div class="chart-wrap">
               <canvas id="l4-chart" aria-label="Grafik pertumbuhan tabungan bunga tunggal"></canvas>
@@ -418,6 +457,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               Garis pink menunjukkan tabunganmu yang berbunga tiap bulan, sementara garis ungu putus-putus adalah uang yang diam saja di celengan biasa.
             </p>
           </div>
+        </div>
+      </article>
+      <article class="card card-grape">
+        <div style="display:grid; gap:var(--space-sm);">
+          <span class="kicker">Uji Ide Fase 1-mu (Tabungan Rp1.000.000, 6%/thn, 8 bulan)</span>
+          <div class="field-group">
+            <label for="test-l4-bunga">Berapa rupiah tambahan bunga yang didapat menurut hitunganmu?</label>
+            <input type="number" id="test-l4-bunga" placeholder="Masukkan angka dalam rupiah (tanpa titik)">
+          </div>
+          <div>
+            <button type="button" class="btn btn-primary" onclick="testFase1Idea('lab4')">Uji Ideku Sekarang</button>
+          </div>
+          <div id="idea-test-fb-lab4" style="font-size:0.94rem;"></div>
         </div>
       </article>
       <article class="card card-sky">
